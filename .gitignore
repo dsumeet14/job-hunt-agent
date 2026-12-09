@@ -1,0 +1,7 @@
+# Run outputs (contain personal data — keep them out of git)
+jobs/
+*.xlsx
+*.skill
+__pycache__/
+*.pyc
+.DS_Store
