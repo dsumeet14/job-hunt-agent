@@ -56,6 +56,7 @@ Then recalculate formulas if an xlsx recalc script is available (Avg % and Prior
 - **Resume Changes**: As is / Few changes / Major changes + the specific keywords/bullets to add (only skills the candidate can defend).
 
 ## Guardrails
+- **Don't prompt-bomb the user.** Agents read pages through the browser (Claude in Chrome: own tab, navigate + get_page_text, or public ATS APIs fetched from the API's own origin) and WebSearch — not WebFetch, which raises a permission prompt for every new site. If a permission prompt does appear, switch to the browser instead of asking again.
 - Never apply, submit forms, click Easy Apply, log in, or message anyone. Login-gated jobs go on the Login Required tab.
 - Read visible page text and public APIs only. Never extract cookies/tokens or work around a privacy filter or a denied action; if blocked, read the page normally or skip.
 - If a site never loads in the browser extension, the user may need to allow it — ask them rather than forcing it.
