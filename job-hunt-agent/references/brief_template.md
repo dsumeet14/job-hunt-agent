@@ -18,7 +18,7 @@
 - Reject AI-data-training/annotation gigs (Mercor, Alignerr, Outlier, micro1 tasks, SME Careers, Rise Data Labs…) unless a real full-time engineering job.
 - Recency priority: this hour > today > yesterday > this week > older. Older than ~30 days only if excellent fit and still open.
 - VERIFY every accepted link: open the actual posting (company ATS/career page preferred over aggregator) and confirm it is live. Cleanest direct URL, no tracking query strings. If viewing/applying needs a login (LinkedIn Easy Apply, Wellfound, Naukri, YC, Himalayas-only) → status "login_required".
-- Browser: call tabs_context, then CREATE YOUR OWN TAB (other agents share the browser) and close it when done. Never type passwords, never apply, never submit forms, never click Easy Apply. Read visible text and public APIs only — never extract cookies/tokens, and never try to evade a privacy/cookie output filter.
+- Read pages with the browser (Claude in Chrome) and WebSearch only — do NOT use WebFetch (it triggers a permission prompt per site). Browser: call tabs_context, then CREATE YOUR OWN TAB (other agents share the browser) and close it when done. Never type passwords, never apply, never submit forms, never click Easy Apply. Read visible text and public APIs only — never extract cookies/tokens, and never try to evade a privacy/cookie output filter.
 - Fill salary (stated, or a quick market estimate marked "(est.)") and role_summary for EVERY record, including rejections.
 
 ## Output

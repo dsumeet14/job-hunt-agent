@@ -3,7 +3,7 @@
 What worked, what didn't, and how to read each source. Yields are from a real run (remote, early-career full-stack candidate in India) — adjust for other profiles.
 
 ## General technique (browser)
-- The shell usually has no internet; use the browser (Claude in Chrome) for APIs, WebFetch/WebSearch for plain pages.
+- The shell usually has no internet. Use the browser (Claude in Chrome) for everything — APIs and plain pages — plus WebSearch for discovery. Avoid WebFetch: each new domain raises a permission prompt, which floods the user when many agents visit hundreds of career sites (it also sometimes returns stale cached pages).
 - Pattern for bulk JSON: navigate to the API's own origin (same-origin fetch, no CORS issues), run one `javascript_tool` call that fetches many companies with `Promise.all`, filters in JS, then **writes a condensed TSV into `document.body` as `<pre>`** and read it with `get_page_text`. `javascript_tool` return values are truncated at ~1–2 KB, so never return big data directly.
 - If an output is blocked by a cookie/query-string privacy filter: return only the fields you need (ids, titles) and build clean URLs yourself. Do **not** try to strip or encode data to slip past the filter — that gets the action denied.
 - Every agent must open its own tab and close it at the end; several agents share one browser.
