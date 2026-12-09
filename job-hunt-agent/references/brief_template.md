@@ -1,0 +1,52 @@
+# Job search brief — {{CANDIDATE_NAME}} ({{CITY, COUNTRY}})
+
+<!-- Fill every {{...}} from the CV + the user's answers. Save as <jobs_dir>/BRIEF.md.
+     Every search agent reads this first. Keep it under ~1 page. -->
+
+## Candidate
+- {{Current title / company / dates}}. ~{{N}} yrs full-time + {{internships}}.
+- Highlights: {{3–5 concrete achievements with numbers, from the CV}}.
+- Stack: {{languages, frameworks, cloud, tools}}.
+- Education: {{degree, year, grade}}. {{papers/certs if any}}.
+- Best-fit titles: {{ranked list of 6–10 titles}}.
+- Current pay ≈ {{amount}} → only listings that clearly pay more (reject only if stated pay ≤ {{floor}}).
+- Preferences: {{remote / hybrid / onsite}}, {{international vs local}}, {{full-time vs contract}}, acceptable cities: {{list}}. Interview-style preferences: {{e.g. prefers fewer DSA-heavy processes — note, don't reject}}.
+
+## Rules
+- Must be QUALIFIED: reject if required experience is clearly > {{N+1.5}} yrs firm (Senior/Staff/Principal/Lead/Manager titles), or the core stack is one the candidate lacks ({{list}}).
+- Reject if location-restricted to a region that excludes {{candidate country}} (US-only, EU-only, "must be in X timezone").
+- Reject AI-data-training/annotation gigs (Mercor, Alignerr, Outlier, micro1 tasks, SME Careers, Rise Data Labs…) unless a real full-time engineering job.
+- Recency priority: this hour > today > yesterday > this week > older. Older than ~30 days only if excellent fit and still open.
+- VERIFY every accepted link: open the actual posting (company ATS/career page preferred over aggregator) and confirm it is live. Cleanest direct URL, no tracking query strings. If viewing/applying needs a login (LinkedIn Easy Apply, Wellfound, Naukri, YC, Himalayas-only) → status "login_required".
+- Browser: call tabs_context, then CREATE YOUR OWN TAB (other agents share the browser) and close it when done. Never type passwords, never apply, never submit forms, never click Easy Apply. Read visible text and public APIs only — never extract cookies/tokens, and never try to evade a privacy/cookie output filter.
+- Fill salary (stated, or a quick market estimate marked "(est.)") and role_summary for EVERY record, including rejections.
+
+## Output
+Write a JSON array to {{jobs_dir}}/agent_<your_name>.json — one object per job checked (accepted, login_required AND rejected):
+```json
+{
+ "status": "accepted | login_required | rejected",
+ "reject_reason": "",
+ "title": "", "company": "",
+ "company_about": "1–2 sentences: what they do, HQ, size/stage",
+ "link": "direct verified posting URL",
+ "source": "e.g. Greenhouse career page, LinkedIn, Himalayas",
+ "work_mode": "Remote | Hybrid | Onsite",
+ "location": "e.g. Remote – India, Mumbai (Hybrid)",
+ "international": true,
+ "employment_type": "Full-time | Contract",
+ "posted": "2026-12-09 (today)", "posted_date": "YYYY-MM-DD",
+ "salary": "stated or '₹X–Y LPA (est.)'",
+ "experience_required": "",
+ "role_summary": "2–4 sentences",
+ "key_requirements": "",
+ "fit_pct": 0, "chances_pct": 0,
+ "resume_changes": "As is | Few changes | Major changes",
+ "resume_change_details": "specific keywords/bullets to add (honest)",
+ "verified": "how/when verified"
+}
+```
+No cap on accepted count, but don't pad with weak fits. Write the file incrementally. Return a short summary (counts + top 5) when done.
+
+## Already covered (do not duplicate unless it is your assigned source)
+{{running list — update as agents report}}
