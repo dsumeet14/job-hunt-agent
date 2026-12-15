@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Hunt Agent: AI job search agent for Claude | CV → 100+ verified jobs in Excel</title>
+<meta name="description" content="Free, open-source Claude skill: an AI job search agent that turns your CV into 100+ verified, ranked jobs from LinkedIn, Indeed, Greenhouse, Lever and career pages, with deadlines, in Excel.">
+<link rel="canonical" href="https://dsumeet14.github.io/job-hunt-agent/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1F3864">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Job Hunt Agent">
+<meta property="og:title" content="Job Hunt Agent: AI job search agent for Claude">
+<meta property="og:description" content="Your CV in, 100+ verified, ranked jobs out: an Excel workbook with Fit %, Chances %, application deadlines and resume tips. Free Claude skill and Claude Code plugin.">
+<meta property="og:url" content="https://dsumeet14.github.io/job-hunt-agent/">
+<meta property="og:image" content="https://dsumeet14.github.io/job-hunt-agent/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Job Hunt Agent: an Excel workbook of ranked jobs with deadline labels">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Job Hunt Agent: AI job search agent for Claude">
+<meta name="twitter:description" content="Your CV in, 100+ verified, ranked jobs out, in Excel, with deadlines flagged. Free Claude skill.">
+<meta name="twitter:image" content="https://dsumeet14.github.io/job-hunt-agent/social-preview.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Job Hunt Agent",
+  "alternateName": "job-hunt-agent",
+  "description": "A Claude skill that works as an AI job search agent: it turns a CV into 100+ verified, ranked jobs from LinkedIn, Indeed, Greenhouse, Lever, Ashby, Workday and company career pages, delivered as an Excel workbook with Fit %, Chances %, application deadlines and resume tips.",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "Job search",
+  "operatingSystem": "Windows, macOS, Linux (Claude Code); web (claude.ai)",
+  "softwareVersion": "1.1.0",
+  "url": "https://dsumeet14.github.io/job-hunt-agent/",
+  "downloadUrl": "https://github.com/dsumeet14/job-hunt-agent",
+  "installUrl": "https://github.com/dsumeet14/job-hunt-agent#install",
+  "image": "https://dsumeet14.github.io/job-hunt-agent/social-preview.png",
+  "screenshot": "https://dsumeet14.github.io/job-hunt-agent/hero.png",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "keywords": "AI job search agent, Claude skill, Claude Code plugin, job search automation, job hunting, resume, remote jobs, Excel",
+  "author": { "@type": "Person", "name": "Sumeet Dube", "url": "https://github.com/dsumeet14" },
+  "sameAs": ["https://github.com/dsumeet14/job-hunt-agent"]
+}
+</script>
+<style>
+:root{--ink:#1d1d1f;--muted:#5f5f5f;--navy:#1F3864;--accent:#B44A28;--bg:#F7F5F0;--card:#fff;--line:#e2ded5}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--navy)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+nav b{font-size:17px;color:var(--navy)}
+nav a{text-decoration:none;font-weight:600}
+header{padding:28px 0 8px}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(34px,5.2vw,56px);line-height:1.08;letter-spacing:-1px;margin:10px 0 16px;color:#1F2A44}
+.lead{font-size:20px;max-width:760px;color:#333}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 30px}
+.btn{display:inline-block;padding:11px 18px;border-radius:9px;font-weight:700;text-decoration:none;border:1px solid var(--navy)}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.ghost{background:#fff;color:var(--navy)}
+.hero img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(31,56,100,.14);background:#fff}
+section{padding:46px 0 6px}
+h2{font-size:30px;letter-spacing:-.4px;margin:0 0 14px;color:#1F2A44}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;min-width:0}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:#444;font-size:15.5px}
+.num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;align-items:center;justify-content:center;font-size:14px;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15.5px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid #eee;vertical-align:top}
+th{background:var(--navy);color:#fff;font-size:14px}
+.lab{display:inline-block;padding:2px 10px;border-radius:12px;font-weight:700;font-size:14px;white-space:nowrap}
+pre{background:#1F2A44;color:#f3f3f3;padding:12px 62px 12px 14px;border-radius:9px;white-space:pre-wrap;word-break:break-word;font-size:13.5px;margin:6px 0 0;position:relative}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace}
+.copy{position:absolute;top:7px;right:7px;background:#34416a;color:#fff;border:0;border-radius:6px;padding:3px 9px;font-size:12px;cursor:pointer}
+.install .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.install .card{display:flex;flex-direction:column}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{margin:8px 0 0;color:#333}
+.soon li{margin-bottom:6px}
+footer{padding:46px 0 40px;color:var(--muted);font-size:14.5px}
+@media (max-width:640px){body{font-size:16px}.lead{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><b>Job Hunt Agent</b><a href="https://github.com/dsumeet14/job-hunt-agent">GitHub →</a></nav>
+
+<header>
+  <div class="kicker">Free Claude skill · Claude Code plugin · MIT</div>
+  <h1>The AI job search agent that turns your CV into 100+ verified jobs</h1>
+  <p class="lead">Job Hunt Agent runs parallel AI agents across LinkedIn, Indeed, Greenhouse, Lever, Ashby, Workday and company career pages, checks every posting on the company's own site, and hands you a ranked Excel workbook with Fit %, Chances %, application deadlines and resume tips.</p>
+  <div class="cta">
+    <a class="btn primary" href="#install">Install in one line</a>
+    <a class="btn ghost" href="https://github.com/dsumeet14/job-hunt-agent">View on GitHub</a>
+    <a class="btn ghost" href="https://github.com/dsumeet14/job-hunt-agent/raw/main/examples/Example_Job_Search.xlsx">Example workbook (.xlsx)</a>
+  </div>
+</header>
+
+<div class="hero"><img src="hero.png" width="2400" height="1360" alt="A CV and one request to Claude go in; an Excel workbook of verified, ranked jobs with Deadline Status and Freshness labels comes out (fictional example data)"></div>
+
+<section>
+  <h2>How it works</h2>
+  <div class="grid">
+    <div class="card"><div class="num">1</div><h3>Attach your CV</h3><p>Claude reads your experience and stack, then asks only what the CV can't answer: work mode, regions, pay floor, dealbreakers.</p></div>
+    <div class="card"><div class="num">2</div><h3>Agents search in parallel</h3><p>About six agents cover ATS boards, remote boards, LinkedIn, Indeed, YC and career pages. Freed agents move to new sources.</p></div>
+    <div class="card"><div class="num">3</div><h3>Every link verified</h3><p>Each job is opened on the company's own page: live, open to your location, and within your experience.</p></div>
+    <div class="card"><div class="num">4</div><h3>A ranked workbook</h3><p>Fit %, Chances %, Priority Score, salary, resume changes, and a Closing Soon tab, sent as results arrive.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Deadlines and stale postings, flagged</h2>
+  <p>Postings that state a closing date get a <b>Deadline Status</b>; every posting gets a <b>Freshness</b> label. Both are plain text you can filter in Excel or Google Sheets, with colour fills. Export upcoming deadlines to Google Calendar, Outlook or Apple Calendar as an <code>.ics</code> file.</p>
+  <table>
+    <tr><th>Deadline Status</th><th>Meaning</th></tr>
+    <tr><td><span class="lab" style="background:#FFC7CE;color:#9C0006">Due ≤7 days</span></td><td>Closes within a week: apply first</td></tr>
+    <tr><td><span class="lab" style="background:#F8CBAD;color:#843C0C">Due ≤14 days</span></td><td>Closes in 8–14 days</td></tr>
+    <tr><td><span class="lab" style="background:#FFEB9C;color:#7F6000">Due ≤30 days</span></td><td>Closes in 15–30 days</td></tr>
+    <tr><td><span class="lab" style="background:#C6EFCE;color:#006100">Open</span></td><td>More than 30 days left</td></tr>
+    <tr><td><span class="lab" style="background:#DDEBF7;color:#1F4E78">Rolling / no deadline</span></td><td>No closing date stated</td></tr>
+    <tr><td><span class="lab" style="background:#D9D9D9;color:#595959">Passed</span></td><td>Closed: moved to the Rejected tab automatically</td></tr>
+  </table>
+  <p>Freshness: <span class="lab" style="background:#C6EFCE;color:#006100">New today</span> <span class="lab" style="background:#E2EFDA;color:#375623">This week</span> <span class="lab" style="background:#F2F2F2;color:#404040">This month</span> <span class="lab" style="background:#D9D9D9;color:#595959">Stale 30+ days (likely filled)</span> <span class="lab" style="background:#E4DFEC;color:#5B2C6F">Reposted</span></p>
+</section>
+
+<section class="install" id="install">
+  <h2>Install</h2>
+  <div class="grid">
+    <div class="card"><h3>Claude Code plugin</h3><p>Inside Claude Code (v2.1.275+):</p>
+      <pre><code>/plugin install job-hunt-agent --marketplace dsumeet14/job-hunt-agent</code></pre>
+      <p style="margin-top:8px">Or from a terminal:</p>
+      <pre><code>claude plugin marketplace add dsumeet14/job-hunt-agent
+claude plugin install job-hunt-agent@job-hunt-agent</code></pre></div>
+    <div class="card"><h3>skills.sh (any agent)</h3><p>Claude Code, Codex and other Agent Skills hosts:</p>
+      <pre><code>npx skills add dsumeet14/job-hunt-agent</code></pre></div>
+    <div class="card"><h3>Codex</h3><p>Copy the skill folder to <code>~/.agents/skills/</code>:</p>
+      <pre><code>git clone --depth 1 https://github.com/dsumeet14/job-hunt-agent /tmp/jha
+mkdir -p ~/.agents/skills && cp -r /tmp/jha/job-hunt-agent ~/.agents/skills/</code></pre></div>
+    <div class="card"><h3>claude.ai</h3><p>Download <a href="https://github.com/dsumeet14/job-hunt-agent/releases/latest/download/job-hunt-agent.skill">job-hunt-agent.skill</a> from the latest release and upload it in Settings → Capabilities → Skills.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>FAQ</h2>
+  <details><summary>Can Claude find jobs for me?</summary><p>Yes. With this skill installed in Claude Code or claude.ai, attach your CV and ask "find me jobs that fit my resume". Claude asks a few questions, runs the search with several agents, and sends the workbook as results come in.</p></details>
+  <details><summary>Does it apply to jobs automatically?</summary><p>No. It never applies, logs in, submits forms or messages recruiters. You review the workbook and apply yourself.</p></details>
+  <details><summary>Which job sites does it search?</summary><p>LinkedIn, Indeed, Wellfound, YC, Hacker News "Who is hiring", Naukri, remote boards such as Himalayas and We Work Remotely, and company ATS boards: Greenhouse, Lever, Ashby, Workday, SmartRecruiters, Recruitee, Rippling and more.</p></details>
+  <details><summary>How do I find jobs that are closing soon?</summary><p>Open the Closing Soon tab, or filter Deadline Status to "Due ≤7 days". Add the deadlines to your calendar with the .ics export.</p></details>
+  <details><summary>Is it free? Is my CV private?</summary><p>The skill is free and open source (MIT); running it uses your Claude plan's usage. Your CV and results stay in your own session and files. Nothing is published.</p></details>
+  <details><summary>Does it work in Codex or other AI agents?</summary><p>Hosts that read SKILL.md, such as Codex, can load it. Parallel agents and browser reading depend on the host; without them the skill searches one source at a time.</p></details>
+  <details><summary>Does it only work for jobs in India?</summary><p>No. The examples use ₹ and Indian cities because the first real run did, but your answers set the regions and currencies, and most sources are global.</p></details>
+</section>
+
+<section class="soon">
+  <h2>More career skills (coming soon)</h2>
+  <ul>
+    <li><b>job-apply-agent</b>: turns this skill's workbook into tailored applications.</li>
+    <li><b>oss-issue-scout</b>: finds open-source issues worth contributing to, for your stack.</li>
+    <li><b>ms-admissions-agent</b>: researches MS programmes, deadlines and requirements.</li>
+  </ul>
+</section>
+
+<footer>Job Hunt Agent is an open-source project by <a href="https://github.com/dsumeet14">Sumeet Dube</a>, MIT licensed. Not affiliated with Anthropic, OpenAI or any job site. Example data is fictional.</footer>
+</div>
+<script>
+document.querySelectorAll("pre").forEach(function (pre) {
+  var b = document.createElement("button");
+  b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+  b.addEventListener("click", function () {
+    navigator.clipboard.writeText(pre.innerText.replace(/Copy$/, "").trim()).then(function () {
+      b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500);
+    });
+  });
+  pre.appendChild(b);
+});
+</script>
+</body>
+</html>
