@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>README search run, 1200x592 at 2x</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&display=swap">
+<link rel="stylesheet" href="previews.css">
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get("theme") || "light"</script>
+<style>
+:root{--page:#fff}
+:root[data-theme=dark]{--page:#0d1117;--bg:#161718;--sheet:#161718;--gutter:#1c1d1f;--raised:#292a2c;--rule:#2a2b2e;--head:#2b2c2f;--head-rule:#404145;--bar:#47484c}
+body{width:1200px;height:592px;padding:20px 24px;font-size:16px}
+.run{position:relative;border-radius:12px;background:var(--sheet);box-shadow:0 0 0 1px var(--line2)}
+.row,.rule{display:grid;grid-template-columns:216px repeat(24,minmax(0,1fr));align-items:center;padding-right:16px}
+.rule{position:absolute;inset:0;align-items:stretch}
+.rule i{border-left:1px solid var(--rule)}
+.row{position:relative;height:42px}
+.row b{padding-left:20px;font-weight:500}
+.row span{display:flex;align-items:center;height:34px;margin-left:4px;padding:0 14px;border-radius:6px;background:var(--raised);font-size:15px;white-space:nowrap}
+.go span{background:var(--bar);color:var(--bar-ink)}
+.stage{height:48px;margin-bottom:12px;border-bottom:1px solid var(--rule);color:var(--ink3)}
+.stage span{background:none}
+.out{height:64px;margin-top:12px;border-top:1px solid var(--rule)}
+.out span{justify-self:end;height:26px;padding-left:4px;background:var(--sheet);color:var(--ink2)}
+.out i{width:12px;height:12px;margin-left:-6px;background:var(--accent);grid-row:1}
+.out .line{width:auto;height:1px;margin:0;background:var(--line2)}
+</style>
+</head>
+<body>
+<div class="run">
+<div class="rule"><i style="grid-column:2/6"></i><i style="grid-column:6/15"></i><i style="grid-column:15/21"></i><i style="grid-column:21/26"></i></div>
+<div class="row stage"><span style="grid-column:2/6">Questions</span><span style="grid-column:6/15">First sources</span><span style="grid-column:15/21">New sources</span><span style="grid-column:21/26">Checks</span></div>
+<div class="row "><b>You and Claude</b><span style="grid-column:2/6">Up to 8 questions</span></div>
+<div class="row go"><b>Greenhouse</b><span style="grid-column:6/13">Company boards, US and EU</span></div>
+<div class="row go"><b>Lever and Ashby</b><span style="grid-column:6/14">Startup and developer-tool boards</span></div>
+<div class="row go"><b>Remote boards</b><span style="grid-column:6/15">Himalayas first, then the company’s page</span></div>
+<div class="row go"><b>LinkedIn</b><span style="grid-column:6/17">Read-only, through your own signed-in Chrome</span></div>
+<div class="row go"><b>Indeed, YC, Hacker News</b><span style="grid-column:6/14">Startups and the hiring thread</span></div>
+<div class="row go"><b>Career sites</b><span style="grid-column:6/18">Large companies, local offices, and any company you name</span></div>
+<div class="row "><b>Agents that finish early</b><span style="grid-column:13/22">Workday, Recruitee, Rippling, VC boards</span></div>
+<div class="row "><b>Salary agent</b><span style="grid-column:14/22">Fills in missing pay, with its source</span></div>
+<div class="row "><b>Quality check</b><span style="grid-column:19/26">Re-opens every link</span></div>
+<div class="row out"><b>Your workbook</b><span style="grid-column:2/13">Sent when the first agent finishes, then again as others do</span><i class="line" style="grid-column:13/26"></i><i style="grid-column:13"></i><i style="grid-column:15"></i><i style="grid-column:18"></i><i style="grid-column:21"></i><i style="grid-column:25"></i></div>
+</div>
+</body>
+</html>

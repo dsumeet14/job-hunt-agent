@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>README hero, 1200x640 at 2x</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&display=swap">
+<link rel="stylesheet" href="previews.css">
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get("theme") || "light"</script>
+<style>
+:root{--page:#fff;--o:2px;--h:10px}
+:root[data-theme=dark]{--page:#0d1117;--bg:#161718;--sheet:#161718;--gutter:#1c1d1f;--raised:#292a2c;--rule:#2a2b2e;--head:#2b2c2f;--head-rule:#404145;--bar:#47484c}
+body{--shadow:0 1px 2px rgba(0,0,0,.06),0 8px 20px -8px rgba(0,0,0,.16);width:1200px;height:640px;padding:20px 24px;font-size:16px}
+.ask{display:flex;align-items:center;gap:16px;height:60px;padding:0 20px;margin-bottom:16px;border-radius:12px;background:var(--sheet);box-shadow:0 0 0 1px var(--line2);font-size:18px}
+.file{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 8px;border-radius:6px;background:var(--raised);font-size:15px}
+.file svg,.top svg{width:18px;height:18px;color:var(--ink3)}
+.send{display:grid;place-items:center;width:36px;height:36px;margin-left:auto;margin-right:-8px;border-radius:8px;background:var(--btn);color:var(--btn-ink)}
+.send svg{width:18px;height:18px;stroke-linecap:round}
+.top{display:flex;align-items:center;gap:10px;height:46px;padding:0 16px;font-size:16px;font-weight:500}
+.fx{display:flex;align-items:center;height:38px;border-block:1px solid var(--rule);font:400 15px/1 var(--mono)}
+.fx i{width:88px;padding-left:16px;font-style:normal}
+.fx b{width:44px;border-inline:1px solid var(--rule);text-align:center;font-weight:400;line-height:22px;color:var(--ink3);margin-right:14px}
+td,th{height:44px;padding:0 14px}
+.let td{height:26px;font-size:15px}
+.rn{font-size:15px}
+.tabs{display:flex;height:44px;padding-left:48px;background:var(--gutter);font-size:15px;color:var(--ink2)}
+.tabs span{display:flex;align-items:center;padding:0 18px;border-right:1px solid var(--rule)}
+.tabs .on{margin-top:-1px;background:var(--sheet);color:var(--ink);font-weight:500;box-shadow:inset 0 -2px var(--ink)}
+</style>
+</head>
+<body>
+<div class="ask"><span class="file"><svg viewBox="0 0 16 16"><path d="M9 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V5.5L9 1.75Z"/><path d="M9 1.75V5.5h3.75"/></svg>Your CV</span>Find me 100 jobs that fit my CV. Remote or Mumbai, full-time. Flag anything closing soon.<span class="send"><svg viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></span></div>
+<div class="book">
+<div class="top"><svg viewBox="0 0 16 16"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1.5"/><path d="M1.75 6.25h12.5M1.75 9.75h12.5M6.25 6.25v7"/></svg>Example_Job_Search.xlsx</div>
+<div class="fx"><i>K2</i><b>fx</b>=IFERROR(H2+J2,"")</div>
+<table><colgroup><col style="width:48px"><col><col style="width:192px"><col style="width:92px"><col style="width:128px"><col style="width:152px"><col style="width:196px"></colgroup>
+<tr class="let"><td class="rn"></td><td>B</td><td>C</td><td>F</td><td>G</td><td class=at>K</td><td>N</td></tr>
+<tr class="hd"><td class="rn">1</td><th>Job Title</th><th>Company</th><th>Fit %</th><th>Chances %</th><th>Priority Score</th><th>Deadline Status</th></tr>
+<tr><td class="rn at">2</td><td class="b">Node.js Developer</td><td class="t">Proseware</td><td class="n">87</td><td class="n">44</td><td class="n sel">76</td><td class="d l-roll">Rolling / no deadline</td></tr>
+<tr><td class="rn">3</td><td class="b">Full Stack Engineer (Node.js / React)</td><td class="t">Acme Robotics</td><td class="n">88</td><td class="n">40</td><td class="n">74</td><td class="d l-roll">Rolling / no deadline</td></tr>
+<tr><td class="rn">4</td><td class="b">Frontend Engineer (React)</td><td class="t">Fabrikam Studio</td><td class="n">90</td><td class="n">38</td><td class="n">71</td><td class="d l-30">Due ≤30 days</td></tr>
+<tr><td class="rn">5</td><td class="b">Software Developer – Digital Services</td><td class="t">Contoso City Council</td><td class="n">80</td><td class="n">55</td><td class="n">68</td><td class="d l-14">Due ≤14 days</td></tr>
+<tr><td class="rn">6</td><td class="b">Graduate Software Engineer (2026 intake)</td><td class="t">Woodgrove Bank</td><td class="n">86</td><td class="n">48</td><td class="n">67</td><td class="d l-7">Due ≤7 days</td></tr>
+<tr><td class="rn">7</td><td class="b">Associate Product Engineer – New Grad Program</td><td class="t">Relecloud</td><td class="n">78</td><td class="n">42</td><td class="n">55</td><td class="d l-open">Open</td></tr>
+<tr><td class="rn">8</td><td class="b">Backend Engineer, Platform</td><td class="t">Litware Systems</td><td class="n">82</td><td class="n">35</td><td class="n">54</td><td class="d l-roll">Rolling / no deadline</td></tr>
+</table>
+<div class="tabs"><span>How to Read</span><span class="on">Matched Jobs</span><span>Closing Soon</span><span>Login Required</span><span>Checked - Rejected</span></div>
+</div>
+</body>
+</html>

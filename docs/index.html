@@ -3,185 +3,1071 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Job Hunt Agent: AI job search agent for Claude | CV → 100+ verified jobs in Excel</title>
-<meta name="description" content="Free, open-source Claude skill: an AI job search agent that turns your CV into 100+ verified, ranked jobs from LinkedIn, Indeed, Greenhouse, Lever and career pages, with deadlines, in Excel.">
+<title>Job Hunt Agent: AI job search agent for Claude</title>
+<meta name="description" content="A free Claude skill that turns your CV into 100+ checked, ranked jobs in one Excel workbook, with fit scores, closing dates and honest resume advice.">
 <link rel="canonical" href="https://dsumeet14.github.io/job-hunt-agent/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#1F3864">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+<meta name="author" content="Sumeet Dube">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Job Hunt Agent">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Job Hunt Agent: AI job search agent for Claude">
-<meta property="og:description" content="Your CV in, 100+ verified, ranked jobs out: an Excel workbook with Fit %, Chances %, application deadlines and resume tips. Free Claude skill and Claude Code plugin.">
+<meta property="og:description" content="Attach your CV and Claude searches LinkedIn, Indeed and company career pages, checks every match and returns a ranked Excel workbook. Free and open source.">
 <meta property="og:url" content="https://dsumeet14.github.io/job-hunt-agent/">
 <meta property="og:image" content="https://dsumeet14.github.io/job-hunt-agent/social-preview.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Job Hunt Agent: an Excel workbook of ranked jobs with deadline labels">
+<meta property="og:image:alt" content="Job Hunt Agent: 100+ jobs that fit your CV, checked and ranked. Below it, a workbook of ranked jobs with a Priority Score and deadline labels.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Job Hunt Agent: AI job search agent for Claude">
-<meta name="twitter:description" content="Your CV in, 100+ verified, ranked jobs out, in Excel, with deadlines flagged. Free Claude skill.">
+<meta name="twitter:description" content="Attach your CV and Claude searches LinkedIn, Indeed and company career pages, checks every match and returns a ranked Excel workbook. Free and open source.">
 <meta name="twitter:image" content="https://dsumeet14.github.io/job-hunt-agent/social-preview.png">
+<meta name="twitter:image:alt" content="Job Hunt Agent: 100+ jobs that fit your CV, checked and ranked. Below it, a workbook of ranked jobs with a Priority Score and deadline labels.">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&display=swap">
+<script>document.documentElement.className="js"</script>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#fff;--band:#f6f6f4;--raised:#ebebe7;
+  --deep:#191918;--deep-ink:#f5f5f2;--deep-ink2:#a9a9a2;
+  --bar:#262624;--bar-ink:#f5f5f2;
+  --ink:#141413;--ink2:#52524d;--ink3:#696963;
+  --line:rgba(20,20,19,.1);--line2:rgba(20,20,19,.2);
+  --accent:#d4420c;--accent-soft:#fcece5;--accent-ink:#b23507;
+  --btn:#141413;--btn-ink:#fff;--btn-hover:#34342f;
+  --sheet:#fff;--rule:#e5e5e1;--gutter:#f6f6f4;--head:#20201e;--head-ink:#f5f5f2;--head-rule:#3b3b37;
+  --due7:#fad7d1;--due7-ink:#8a1a0b;--due14:#fbe0c6;--due14-ink:#75390a;--due30:#f7eab6;--due30-ink:#5c4a00;
+  --open:#d9ead7;--open-ink:#1f5526;--roll:#dfe8ee;--roll-ink:#2b4b61;--past:#e3e3df;--past-ink:#565651;
+  --shadow:0 1px 2px rgba(20,20,19,.05),0 12px 32px -8px rgba(20,20,19,.12),0 32px 64px -24px rgba(20,20,19,.12);
+  --sans:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#111110;--band:#181817;--raised:#2a2928;
+  --deep:#201f1e;--deep-ink:#f0f0ec;--deep-ink2:#9c9c95;
+  --bar:#484642;--bar-ink:#f3f3ef;
+  --ink:#ededea;--ink2:#acaca5;--ink3:#8f8f88;
+  --line:rgba(237,237,234,.1);--line2:rgba(237,237,234,.2);
+  --accent:#ff7a45;--accent-soft:#3a2118;--accent-ink:#ff9468;
+  --btn:#ededea;--btn-ink:#141413;--btn-hover:#fff;
+  --sheet:#171716;--rule:#2c2b29;--gutter:#1e1d1c;--head:#2d2c2a;--head-ink:#f0f0ec;--head-rule:#43413e;
+  --due7:#4c221b;--due7-ink:#ffb8a9;--due14:#482c12;--due14-ink:#ffc894;--due30:#3f3712;--due30-ink:#efd985;
+  --open:#1f3a24;--open-ink:#abdfae;--roll:#22323d;--roll-ink:#b0d0e3;--past:#323130;--past-ink:#b5b5ae;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 24px 48px -16px rgba(0,0,0,.5);
+}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-weight:500;text-wrap:balance}
+h1{font-size:clamp(40px,5.3vw,76px);line-height:1.02;letter-spacing:-.035em}
+h2{font-size:clamp(30px,3.3vw,44px);line-height:1.1;letter-spacing:-.03em}
+h3{font-size:18px;line-height:24px;letter-spacing:-.01em}
+p{text-wrap:pretty}
+a{color:inherit;text-decoration-color:var(--line2);text-underline-offset:3px;transition:text-decoration-color .15s var(--ease)}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+svg{display:block;flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+button{font:inherit;color:inherit}
+code{font-family:var(--mono);font-size:.92em}
+.wrap{width:min(1280px,100% - 64px);margin-inline:auto}
+.soft{color:var(--ink2)}
+.fine{font-size:13px;line-height:20px;color:var(--ink3)}
+.lead{font-size:18px;line-height:28px;color:var(--ink2)}
+.skip{position:absolute;left:16px;top:-64px;z-index:20;padding:12px 16px;border-radius:8px;background:var(--btn);color:var(--btn-ink)}
+.skip:focus{top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border-radius:8px;background:var(--btn);color:var(--btn-ink);font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap;transition:background-color .15s var(--ease),transform .15s var(--ease)}
+.btn:hover{background:var(--btn-hover)}
+.btn:active{transform:scale(.98)}
+.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.alt:hover{background:var(--band)}
+.btn.sm{height:36px;padding:0 16px;font-size:14px}
+
+/* Header */
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;height:64px;gap:32px}
+.brand{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:500;letter-spacing:-.01em;text-decoration:none}
+.brand svg{width:24px;height:20px;stroke:none}
+.top nav{display:flex;align-items:center;flex:1;gap:28px;font-size:14px}
+.top nav a:not(.btn){color:var(--ink2);text-decoration:none;transition:color .15s var(--ease)}
+.top nav a:not(.btn):hover{color:var(--ink)}
+.top .gh{margin-left:auto;display:flex;align-items:center;gap:8px}
+.menu{display:none}
+
+/* Hero */
+.hero{padding:72px 0 112px}
+h1 span{display:block}
+.hero .say{display:grid;grid-template-columns:minmax(0,1fr) 376px;gap:56px;align-items:end;margin-bottom:56px}
+.acts{display:flex;gap:12px;margin-top:24px}
+.hero .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;margin-top:16px}
+
+/* Sections */
+section{padding:112px 0}
+.band{background:var(--band)}
+.head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:24px 64px;align-items:start;margin-bottom:56px}
+.head p{max-width:60ch}
+.head p+p{margin-top:16px}
+
+.head.stack{grid-template-columns:minmax(0,1fr)}
+.head.stack h2{max-width:22ch}
+.flush{padding-top:0}
+.pair{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px 80px;align-items:start}
+.pair h2+.lead{margin-top:24px}
+.deep{background:var(--deep);color:var(--deep-ink)}
+.deep .names i,.deep .notes{color:var(--deep-ink2)}
+
+/* Run view */
+.run{border-radius:12px;background:var(--bg);box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.ask{display:flex;align-items:center;gap:16px;padding:16px 24px;border-bottom:1px solid var(--line);font-size:16px;line-height:24px}
+.ask .file{flex:none;display:flex;align-items:center;gap:8px;padding:4px 12px 4px 8px;border-radius:6px;background:var(--raised);font-size:13px;line-height:24px}
+.ask .file svg{color:var(--ink3)}
+.lanes{position:relative;--name:224px}
+.stage,.lane{display:grid;grid-template-columns:var(--name) repeat(24,minmax(0,1fr));align-items:center;height:44px}
+.stage{font-size:13px;color:var(--ink3);border-bottom:1px solid var(--line)}
+.stage span{align-self:stretch;display:flex;align-items:center;padding-left:16px}
+.rulers{position:absolute;inset:0;display:grid;grid-template-columns:var(--name) repeat(24,minmax(0,1fr));pointer-events:none}
+.rulers,.stage,.lane{padding-right:16px}
+.rulers i{border-left:1px solid var(--line)}
+.lanes ol{padding:12px 0 16px}
+.lane{position:relative;height:40px;font-size:14px}
+.lane b{grid-column:1;padding-left:24px;font-weight:500;line-height:20px}
+.lane span{display:flex;align-items:center;height:32px;margin-left:4px;padding:0 12px;border-radius:6px;background:var(--raised);color:var(--ink);font-size:13px;line-height:16px;white-space:nowrap}
+.lane.go span{background:var(--bar);color:var(--bar-ink)}
+.lane.out{height:64px;margin-top:12px;margin-bottom:-16px;border-top:1px solid var(--line)}
+.lane.out span{justify-content:flex-end;justify-self:end;height:24px;background:var(--bg);color:var(--ink2)}
+.lane.out i{position:relative;width:10px;height:10px;background:var(--accent);justify-self:start;margin-left:-5px;grid-row:1}
+.lane.out i:last-child{margin-left:calc(100% - 34px)}
+.lane.out .line{width:auto;height:1px;margin:0;background:var(--line2);justify-self:stretch}
+
+/* Ranking: row 2 of the workbook, zoomed in */
+.zoom{display:grid;grid-template-columns:64px 1.2fr 1.2fr 1fr 1fr 1.2fr;font-variant-numeric:tabular-nums}
+.zoom .ltr{display:block;height:32px;border:1px solid var(--rule);border-left:0;background:var(--gutter);color:var(--ink3);font-size:14px;line-height:30px;text-align:center}
+.zoom .rns{align-self:start;border-left:1px solid var(--rule);border-radius:12px 0 0 12px;overflow:hidden}
+.zoom .rns i{display:grid;place-items:center;height:56px;border-right:1px solid var(--rule);background:var(--gutter);color:var(--ink3);font-style:normal;font-size:14px}
+.zoom .rns i:last-child{height:168px;border-block:1px solid var(--rule)}
+.zoom h3{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 20px;background:var(--head);color:var(--head-ink);border-right:1px solid var(--head-rule);font-size:16px;font-weight:500}
+.zoom .fig{position:relative;display:flex;align-items:flex-end;justify-content:flex-end;height:168px;padding:0 20px 20px;border:1px solid var(--rule);border-left:0;background:var(--sheet);font-size:clamp(64px,7.2vw,104px);line-height:.8;letter-spacing:-.05em;font-weight:400}
+.zoom .why{padding:20px 24px 0 0;font-size:14px;line-height:20px;color:var(--ink2)}
+.zoom>div:last-child .ltr{border-radius:0 12px 0 0}
+.zoom .pick{z-index:1;font-weight:500;outline:3px solid var(--accent);outline-offset:-2px}
+.zoom .pick::after{content:"";position:absolute;right:-7px;bottom:-7px;width:14px;height:14px;background:var(--accent);box-shadow:0 0 0 2px var(--bg)}
+.zoom .ltr.at,.zoom .rns .at{background:var(--accent-soft);color:var(--accent-ink)}
+.after{margin-top:40px;max-width:68ch}
+
+/* Deadlines */
+.scale{position:relative;display:grid;grid-template-columns:6fr 7fr 7fr 16fr 12fr;padding-top:96px}
+.scale li{position:relative;min-width:0}
+.scale .bar{display:flex;align-items:center;height:56px;padding:0 16px;background:var(--f);color:var(--t);font-size:15px;font-weight:500;white-space:nowrap;border-right:2px solid var(--bg)}
+.scale li:first-child .bar{border-radius:8px 0 0 8px}
+.scale li:last-child .bar{border-radius:0 8px 8px 0;border-right:0}
+.scale .why{padding:16px 16px 0 0;font-size:14px;line-height:20px;color:var(--ink2)}
+.scale .job{position:absolute;left:var(--x);top:-80px;height:80px;padding-left:12px;border-left:1px solid var(--line2);font-size:14px;line-height:20px;white-space:nowrap}
+.scale .job small{display:block;font-size:13px;color:var(--ink3)}
+@media(min-width:761px) and (max-width:1180px){.scale .job{white-space:normal;width:108px}.scale .l-7 .job{width:88px}.scale .bar{padding:0 10px;font-size:14px}}
+@media(min-width:761px) and (max-width:860px){.scale .job{padding-left:8px;font-size:13px}.scale .l-7 .job{width:80px}.scale .bar{padding:0 8px;font-size:13px}}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:80px;margin-top:80px}
+.two h3{margin-bottom:8px}
+.two p{max-width:56ch}
+
+/* Tables and lists */
+.plain{width:100%;margin-top:24px;border-collapse:collapse;font-size:14px;line-height:20px}
+.plain th,.plain td{padding:12px 16px 12px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400}
+.plain th[scope=row]{width:248px;font-weight:500}
+.plain td{color:var(--ink2)}
+.plain thead th{border:0;padding-block:0 8px;color:var(--ink3);font-size:13px}
+
+/* Calendar */
+.cal{margin-top:24px;font-size:14px;line-height:20px}
+.cal li{display:grid;grid-template-columns:72px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.cal time{font-variant-numeric:tabular-nums;font-weight:500}
+.cal small{display:block;font-size:13px;color:var(--ink3)}
+
+/* Resume advice */
+.lines{margin-bottom:32px}
+.lines li{padding:0 0 40px;margin-bottom:40px;border-bottom:1px solid var(--line2)}
+.lines small{display:block;margin-top:16px;font-size:15px;line-height:24px;color:var(--ink2)}
+.lines p{font-size:clamp(22px,2.6vw,36px);line-height:1.25;letter-spacing:-.02em;text-wrap:pretty}
+.lines p em{font-style:normal;color:var(--ink3)}
+
+/* Sources */
+.names{font-size:clamp(24px,3.1vw,40px);line-height:1.34;letter-spacing:-.025em;font-weight:500;text-wrap:pretty}
+.names i{font-style:normal;color:var(--ink3);font-weight:400}
+.notes{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px 64px;margin-top:48px;font-size:15px;line-height:24px;color:var(--ink2)}
+
+/* Install */
+.inst{border-radius:12px;background:var(--bg);box-shadow:0 0 0 1px var(--line)}
+.inst-tabs{display:flex;border-bottom:1px solid var(--line)}
+.inst-tabs button{position:relative;height:48px;padding:0 20px;border:0;border-right:1px solid var(--line);background:none;font-size:14px;color:var(--ink2);cursor:pointer;transition:color .15s var(--ease)}
+.inst-tabs button:first-child{border-radius:12px 0 0 0}
+.inst-tabs button:focus-visible,.grid td.sel:focus-visible{border-radius:0;background:var(--accent-soft)}
+.tabs button:focus-visible{outline-offset:-4px}
+.inst-tabs button:hover{color:var(--ink)}
+.inst-tabs .on{z-index:1;color:var(--ink);font-weight:500;outline:2px solid var(--accent);outline-offset:-1px}
+.inst-tabs .on::after{content:"";position:absolute;right:-4px;bottom:-4px;width:8px;height:8px;background:var(--accent);box-shadow:0 0 0 1.5px var(--bg)}
+.panel{padding:24px}
+.panel p{font-size:15px;line-height:24px;color:var(--ink2)}
+.panel p+p,.panel .cmd+p,.panel ol+p{margin-top:16px}
+.js .panel h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.js .panel:not(.on),.js .sheet:not(.on){display:none}
+html:not(.js) [role=tablist],html:not(.js) .copy,html:not(.js) .hint{display:none}
+.cmd{display:flex;align-items:flex-start;margin-top:8px;border-radius:8px;background:var(--band);box-shadow:inset 0 0 0 1px var(--line)}
+.cmd pre{flex:1;min-width:0;margin:0;padding:12px 0 12px 16px;overflow-x:auto;scrollbar-width:thin;font:400 13px/20px var(--mono)}
+.cmd.say-it pre{font:400 15px/24px var(--sans);white-space:pre-wrap;padding-block:12px}
+.copy{flex:none;display:flex;align-items:center;gap:8px;height:36px;margin:4px;padding:0 12px;border:0;border-radius:6px;background:none;color:var(--ink2);font-size:13px;cursor:pointer;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.copy:hover{background:var(--raised);color:var(--ink)}
+.steps{counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-left:28px;font-size:15px;line-height:24px}
+.steps li+li{margin-top:8px}
+.steps li::before{content:counter(s);position:absolute;left:0;color:var(--ink3);font:400 13px/24px var(--mono)}
+.then{border-top:1px solid var(--line)}
+.needs{margin-top:40px;font-size:14px;line-height:20px}
+.needs>div{padding:12px 0;border-top:1px solid var(--line)}
+.needs dt{font-weight:500}
+.needs dd{color:var(--ink2)}
+
+/* FAQ */
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:60px;padding:16px 0;font-size:17px;line-height:24px;font-weight:500;letter-spacing:-.01em;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary{text-wrap:balance}
+.faq summary svg{color:var(--ink3);transition:transform .2s var(--ease)}
+.faq [open] summary svg{transform:rotate(45deg)}
+.faq details p{max-width:66ch;padding:0 40px 24px 0;color:var(--ink2)}
+
+/* Footer */
+footer{padding:64px 0 40px;border-top:1px solid var(--line);font-size:14px;line-height:20px}
+.foot .brand{align-self:start}
+.foot{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,2fr) minmax(0,2fr) minmax(0,4fr);gap:40px 32px}
+.foot h2{font-size:14px;line-height:20px;letter-spacing:0;color:var(--ink3);font-weight:400;margin-bottom:12px}
+.foot li{margin-bottom:8px}
+.foot a{text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.foot small{display:block;font-size:13px;line-height:20px;color:var(--ink3)}
+.legal{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+.noend{margin-top:32px;font-size:14px;line-height:20px;color:var(--ink2)}
+.noend span{display:inline-block;margin-right:12px;padding:6px 12px;border-radius:4px;background:var(--f);color:var(--t);font-weight:500}
+.solo{margin-bottom:40px}
+.notes p:first-child{grid-column:1/7}.notes p:last-child{grid-column:7/13}
+
+/* Workbook window */
+.book{background:var(--sheet);border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line),var(--shadow)}
+.book-top{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;font-size:14px;font-weight:500}
+.book-top svg{color:var(--ink3)}
+.book-top small{margin-left:auto;font-size:13px;font-weight:400;color:var(--ink3)}
+.fx{display:flex;align-items:center;height:36px;border-block:1px solid var(--rule);font:400 13px/20px var(--mono)}
+.fx .ref{flex:none;width:96px;padding-left:16px}
+.fx .fn{flex:none;width:40px;height:20px;border-inline:1px solid var(--rule);text-align:center;color:var(--ink3)}
+.fx .val{flex:1;min-width:0;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid{overflow-x:auto;scroll-padding-left:44px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.grid table{width:0;min-width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:13px;line-height:20px;font-variant-numeric:tabular-nums}
+.grid .rc{width:44px}
+.grid td,.grid th{height:36px;padding:0 12px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--sheet);text-align:left;font-weight:400;white-space:nowrap;position:relative}
+.grid td>span{display:block;overflow:hidden;text-overflow:ellipsis}
+.grid .let td{height:24px;padding:0;background:var(--gutter);color:var(--ink3);text-align:center;font-size:12px;line-height:16px}
+.grid .rn{padding:0;background:var(--gutter);color:var(--ink3);text-align:center;font-size:12px;position:sticky;left:0;z-index:3}
+.grid .let td:first-child{position:sticky;left:0;z-index:3}
+.grid .hd th{height:48px;padding-right:24px;background:var(--head);color:var(--head-ink);border-color:var(--head-rule);font-weight:500;line-height:16px;white-space:normal}
+.grid .hd th::after{content:"";position:absolute;right:8px;top:50%;margin-top:-2px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0;opacity:.6}
+.grid td.n{text-align:right}
+.grid td.b{font-weight:500}
+.grid td:not(.n):not(.b):not(.rn):not(.d){color:var(--ink2)}
+.grid .fz{position:sticky;z-index:2}
+.book{--b:284px}
+#s-matched,#s-login{scroll-padding-left:calc(260px + var(--b))}
+.grid .fz0{left:44px}.grid .fz1{left:108px}.grid .fz2{left:calc(108px + var(--b))}
+.l-7{--f:var(--due7);--t:var(--due7-ink)}.l-14{--f:var(--due14);--t:var(--due14-ink)}.l-30{--f:var(--due30);--t:var(--due30-ink)}
+.l-open{--f:var(--open);--t:var(--open-ink)}.l-roll{--f:var(--roll);--t:var(--roll-ink)}.l-past{--f:var(--past);--t:var(--past-ink)}
+.grid td.d{background:var(--f);color:var(--t);font-weight:500}
+.grid .at{background:var(--accent-soft)!important;color:var(--accent-ink)!important}
+.grid td.sel{z-index:4;color:var(--ink);font-weight:500;outline:2px solid var(--accent);outline-offset:-1px}
+.grid td.sel::after,.handle::after{content:"";position:absolute;right:-4px;bottom:-4px;width:8px;height:8px;background:var(--accent);box-shadow:0 0 0 1.5px var(--sheet)}
+.tabs{display:flex;height:40px;padding-left:44px;background:var(--gutter);border-top:1px solid var(--rule);overflow-x:auto;scrollbar-width:none}
+.tabs button,.tabs span{flex:none;display:flex;align-items:center;gap:8px;padding:0 16px;border:0;border-right:1px solid var(--rule);background:none;color:var(--ink2);font:400 13px/20px var(--sans);cursor:pointer}
+.tabs .on{background:var(--sheet);color:var(--ink);font-weight:500;box-shadow:inset 0 -2px var(--ink);margin-top:-1px}
+.js .grid caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.grid caption{padding:12px 16px;text-align:left;font-weight:500}
+
+/* Smaller screens */
+@media (max-width:1343px){.book{--b:220px}}
+@media (max-width:1080px){
+  .hero .say{grid-template-columns:1fr;gap:24px}
+  .grid .y{display:none}
+  .grid .fz1{left:44px}.grid .fz2{left:calc(44px + var(--b))}
+  .hero .lead{max-width:60ch}
+  .head,.pair,.two{grid-template-columns:minmax(0,1fr)}
+  .pair{gap:40px}
+  .two{gap:64px}
+  .rulers,.stage,.lane.out i,.bars{display:none}
+  .lanes ol{padding:0 24px}
+  .lane,.lane.out{grid-template-columns:208px 1fr;align-items:start;height:auto;margin:0;padding:12px 0;border-top:1px solid var(--line);line-height:20px}
+  .lane:first-child{border:0}
+  .lane b{padding:0}
+  .lane span,.lane.go span,.lane.out span{display:block;grid-column:auto!important;justify-self:start;height:auto;margin:0;padding:0;background:none;white-space:normal;font-size:14px;line-height:20px;color:var(--ink2)}
+  .foot{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .foot>.brand{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .wrap{width:calc(100% - 32px)}
+  section{padding:72px 0}
+  .hero{padding:40px 0 72px}
+  .hero .say{margin-bottom:40px}
+  h1{font-size:clamp(32px,10vw,56px);line-height:1.04}
+  h1 span{display:inline}
+  .head{margin-bottom:40px;gap:16px}
+  .lead{font-size:17px;line-height:27px}
+  .hint{display:none}
+  .btn{height:48px}
+
+  .top .wrap{gap:16px;flex-wrap:wrap;height:auto;min-height:64px}
+  .top nav{flex:1 0 100%;flex-wrap:wrap;gap:0;padding-bottom:16px;font-size:16px}
+  .top nav a:not(.btn){display:flex;align-items:center;flex:1 0 100%;min-height:48px;margin:0;border-top:1px solid var(--line);color:var(--ink)}
+  .top nav .btn{flex:1;height:48px;margin-top:8px;font-size:16px}
+  .js .menu{display:block;margin-left:auto;height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--band);font-size:15px;font-weight:500}
+  .js .top nav:not(.open){display:none}
+  .brand{min-height:44px}
+
+  .book-top small{display:none}
+  .fx .ref{width:56px;padding-left:12px}
+  .grid{min-height:624px;background:linear-gradient(90deg,var(--gutter) 28px,var(--sheet) 28px)}
+  .grid table{width:100%}
+  .grid col:not(.rc){width:var(--w,auto)!important}
+  #s-matched .nil{display:none}
+  .grid .x{display:none}
+  .grid .rc{width:28px}
+  .grid .fz{position:relative;left:auto;z-index:auto}
+  .grid td,.grid th{padding:8px;white-space:normal;height:auto;vertical-align:top}
+  .grid .rn,.grid .let td,.grid .nil td{padding-block:0;vertical-align:middle}
+  .grid .let td{height:20px}
+  .grid .hd th{height:40px;vertical-align:middle;padding:4px 16px 4px 8px;font-size:12px}
+  .grid .hd th::after{right:6px}
+  .grid .nil td{height:36px}
+  .grid td[data-c]::after{content:attr(data-c);display:block;color:var(--ink3);font-weight:400}
+  .grid td.sel[data-c]::before{content:"";position:absolute;right:-4px;bottom:-4px;width:8px;height:8px;background:var(--accent)}
+  .tabs{height:45px;padding-left:0}
+
+  .ask{flex-wrap:wrap;gap:8px;padding:16px}
+  .lanes ol{padding:0 16px}
+  .lane,.lane.out{display:block;padding:12px 0}
+
+  .zoom{grid-template-columns:1fr;border:1px solid var(--line);border-radius:12px}
+  .zoom .rns,.zoom .ltr{display:none}
+  .zoom>div{position:relative;display:grid;grid-template-columns:1fr 104px;padding:16px 0 16px 16px;border-top:1px solid var(--rule)}
+  .zoom>.rns+div{border-top:0}
+  .zoom h3{height:auto;padding:0;background:none;border:0;color:var(--ink);line-height:24px}
+  .zoom .fig{position:static;grid-column:2;grid-row:1/3;align-items:center;height:auto;padding:0 16px;border:0;background:none;font-size:48px;line-height:48px}
+  .zoom .why{padding:4px 0 0}
+  .zoom .pick{outline:0}
+  .zoom>div:last-child{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+  .zoom .pick::after{right:-5px;bottom:-5px;width:10px;height:10px}
+
+  .scale{grid-template-columns:1fr;padding:0;gap:0}
+  .scale li{display:grid;grid-template:auto 1fr/120px 1fr;column-gap:16px}
+  .scale .bar,.scale li:first-child .bar,.scale li:last-child .bar{grid-row:1/3;height:auto;min-height:80px;padding:0 12px;border:0;border-bottom:2px solid var(--band);border-radius:0;font-size:14px}
+  .scale .job{position:static;height:auto;padding:12px 0 0;border:0;grid-column:2;grid-row:2;align-self:start;padding-top:4px;color:var(--ink3);font-size:13px;white-space:normal}
+  .scale .job small{display:inline;margin-left:8px}
+  .scale .why{grid-column:2;grid-row:1;padding:12px 0 0;color:var(--ink)}
+  .noend span{display:table;margin-bottom:8px}
+  .two{margin-top:56px}
+  .plain th[scope=row]{width:44%}
+
+  .flush{padding-top:0}
+  .lines li{padding-bottom:28px;margin-bottom:28px}
+  .notes{grid-template-columns:1fr;margin-top:32px}
+  .notes p{grid-column:auto!important}
+
+  .inst-tabs button{flex:1 1 auto;padding:0 8px}
+  .panel{padding:20px 16px}
+  .cmd{flex-direction:column;align-items:stretch}
+  .cmd pre{padding:12px 16px 4px}
+  .copy{height:44px;justify-content:center}
+  .cmd.say-it pre{padding:12px 16px 4px}
+
+  .foot{grid-template-columns:1fr 1fr;gap:32px 16px}
+  .foot nav:last-child{grid-column:1/-1}
+  .foot li{margin:0}
+  .foot li a{display:flex;flex-direction:column;justify-content:center;min-height:44px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .book{animation:rise .4s var(--ease) backwards}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Job Hunt Agent",
-  "alternateName": "job-hunt-agent",
-  "description": "A Claude skill that works as an AI job search agent: it turns a CV into 100+ verified, ranked jobs from LinkedIn, Indeed, Greenhouse, Lever, Ashby, Workday and company career pages, delivered as an Excel workbook with Fit %, Chances %, application deadlines and resume tips.",
-  "applicationCategory": "BusinessApplication",
-  "applicationSubCategory": "Job search",
-  "operatingSystem": "Windows, macOS, Linux (Claude Code); web (claude.ai)",
-  "softwareVersion": "1.1.0",
-  "url": "https://dsumeet14.github.io/job-hunt-agent/",
-  "downloadUrl": "https://github.com/dsumeet14/job-hunt-agent",
-  "installUrl": "https://github.com/dsumeet14/job-hunt-agent#install",
-  "image": "https://dsumeet14.github.io/job-hunt-agent/social-preview.png",
-  "screenshot": "https://dsumeet14.github.io/job-hunt-agent/hero.png",
-  "license": "https://opensource.org/licenses/MIT",
-  "isAccessibleForFree": true,
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "keywords": "AI job search agent, Claude skill, Claude Code plugin, job search automation, job hunting, resume, remote jobs, Excel",
-  "author": { "@type": "Person", "name": "Sumeet Dube", "url": "https://github.com/dsumeet14" },
-  "sameAs": ["https://github.com/dsumeet14/job-hunt-agent"]
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://dsumeet14.github.io/job-hunt-agent/#app",
+   "name": "Job Hunt Agent",
+   "alternateName": "job-hunt-agent",
+   "description": "A Claude skill that works as an AI job search agent: it turns a CV into 100+ verified, ranked jobs from LinkedIn, Indeed, Greenhouse, Lever, Ashby, Workday and company career pages, delivered as an Excel workbook with Fit %, Chances %, application deadlines and resume tips.",
+   "applicationCategory": "BusinessApplication",
+   "applicationSubCategory": "Job search",
+   "operatingSystem": "Windows, macOS, Linux (Claude Code); web (claude.ai)",
+   "softwareVersion": "1.1.0",
+   "url": "https://dsumeet14.github.io/job-hunt-agent/",
+   "downloadUrl": "https://github.com/dsumeet14/job-hunt-agent",
+   "installUrl": "https://github.com/dsumeet14/job-hunt-agent#install",
+   "image": "https://dsumeet14.github.io/job-hunt-agent/social-preview.png",
+   "screenshot": "https://dsumeet14.github.io/job-hunt-agent/hero.png",
+   "license": "https://opensource.org/licenses/MIT",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "keywords": "AI job search agent, Claude skill, Claude Code plugin, job search automation, job hunting, resume, remote jobs, Excel",
+   "author": {
+    "@id": "https://github.com/dsumeet14"
+   },
+   "sameAs": [
+    "https://github.com/dsumeet14/job-hunt-agent"
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://dsumeet14.github.io/job-hunt-agent/#page",
+   "url": "https://dsumeet14.github.io/job-hunt-agent/",
+   "name": "Job Hunt Agent: AI job search agent for Claude",
+   "description": "A free Claude skill that turns your CV into 100+ checked, ranked jobs in one Excel workbook, with fit scores, closing dates and honest resume advice.",
+   "inLanguage": "en",
+   "datePublished": "2026-12-15",
+   "dateModified": "2026-12-16",
+   "primaryImageOfPage": "https://dsumeet14.github.io/job-hunt-agent/social-preview.png",
+   "about": {
+    "@id": "https://dsumeet14.github.io/job-hunt-agent/#app"
+   },
+   "author": {
+    "@id": "https://github.com/dsumeet14"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://dsumeet14.github.io/job-hunt-agent/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can Claude find jobs for me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Install this skill in Claude Code or claude.ai, attach your CV and ask “find me jobs that fit my resume”. Claude asks a few questions, runs the search with several agents, and sends the workbook as results come in."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it apply to jobs automatically?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It never applies, logs in, submits forms or messages recruiters. You review the workbook and apply yourself."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will it tell me to add skills I don’t have?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Resume advice only rewords what your CV already shows. Anything the job wants that your CV doesn’t show is asked as a question, such as “Gap: JD wants Kafka. Have you really used it?” It never invents numbers, titles or employers."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which job sites does it search?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "LinkedIn, Indeed, Wellfound, YC, Hacker News “Who is hiring”, Naukri, remote boards such as Himalayas and We Work Remotely, and company ATS boards: Greenhouse, Lever, Ashby, Workday, SmartRecruiters, Recruitee, Rippling and more."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work with LinkedIn?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, read-only, through your own signed-in Chrome with Claude in Chrome. Easy Apply jobs go on the Login Required tab."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I find jobs that are closing soon?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open the Closing Soon tab, or filter Deadline Status to “Due ≤7 days”. Add the deadlines to your calendar with the .ics export."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I spot stale or already filled job postings?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Filter Freshness to hide “Stale 30+ days (likely filled)” and “Reposted”."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How accurate are Fit % and Chances %?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They are estimates the agents write from the job description and your CV, deliberately conservative for competitive remote roles. Use them to sort, not as guarantees."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The skill is free and open source under the MIT license. Running it uses your Claude plan’s usage, like any other task."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is my CV private?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Your CV and results stay in your own session and files. Nothing is published."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work in Codex or other AI agents?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Hosts that read SKILL.md, such as Codex, can load it. Parallel agents and browser reading depend on the host; without them the skill searches one source at a time."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it only work for jobs in India?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The examples use ₹ and Indian cities because the first real run did, but your answers set the regions and currencies, and most sources are global."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://github.com/dsumeet14",
+   "name": "Sumeet Dube",
+   "url": "https://github.com/dsumeet14"
+  }
+ ]
 }
 </script>
-<style>
-:root{--ink:#1d1d1f;--muted:#5f5f5f;--navy:#1F3864;--accent:#B44A28;--bg:#F7F5F0;--card:#fff;--line:#e2ded5}
-*{box-sizing:border-box}
-body{margin:0;font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-a{color:var(--navy)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-nav b{font-size:17px;color:var(--navy)}
-nav a{text-decoration:none;font-weight:600}
-header{padding:28px 0 8px}
-.kicker{color:var(--accent);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
-h1{font-size:clamp(34px,5.2vw,56px);line-height:1.08;letter-spacing:-1px;margin:10px 0 16px;color:#1F2A44}
-.lead{font-size:20px;max-width:760px;color:#333}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 30px}
-.btn{display:inline-block;padding:11px 18px;border-radius:9px;font-weight:700;text-decoration:none;border:1px solid var(--navy)}
-.btn.primary{background:var(--navy);color:#fff}
-.btn.ghost{background:#fff;color:var(--navy)}
-.hero img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(31,56,100,.14);background:#fff}
-section{padding:46px 0 6px}
-h2{font-size:30px;letter-spacing:-.4px;margin:0 0 14px;color:#1F2A44}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;min-width:0}
-.card h3{margin:0 0 6px;font-size:18px}
-.card p{margin:0;color:#444;font-size:15.5px}
-.num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;align-items:center;justify-content:center;font-size:14px;margin-bottom:8px}
-table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15.5px}
-th,td{text-align:left;padding:10px 14px;border-bottom:1px solid #eee;vertical-align:top}
-th{background:var(--navy);color:#fff;font-size:14px}
-.lab{display:inline-block;padding:2px 10px;border-radius:12px;font-weight:700;font-size:14px;white-space:nowrap}
-pre{background:#1F2A44;color:#f3f3f3;padding:12px 62px 12px 14px;border-radius:9px;white-space:pre-wrap;word-break:break-word;font-size:13.5px;margin:6px 0 0;position:relative}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace}
-.copy{position:absolute;top:7px;right:7px;background:#34416a;color:#fff;border:0;border-radius:6px;padding:3px 9px;font-size:12px;cursor:pointer}
-.install .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
-.install .card{display:flex;flex-direction:column}
-details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
-summary{font-weight:700;cursor:pointer}
-details p{margin:8px 0 0;color:#333}
-.soon li{margin-bottom:6px}
-footer{padding:46px 0 40px;color:var(--muted);font-size:14.5px}
-@media (max-width:640px){body{font-size:16px}.lead{font-size:18px}}
-</style>
 </head>
 <body>
-<div class="wrap">
-<nav><b>Job Hunt Agent</b><a href="https://github.com/dsumeet14/job-hunt-agent">GitHub →</a></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M3.5 10.5h-.25A.75.75 0 0 1 2.5 9.75V3.25a.75.75 0 0 1 .75-.75h6.5a.75.75 0 0 1 .75.75v.25"/></symbol>
+<symbol id="i-check" viewBox="0 0 16 16"><path d="m3 8.5 3.25 3.25L13 5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+<symbol id="i-file" viewBox="0 0 16 16"><path d="M9 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V5.5L9 1.75Z"/><path d="M9 1.75V5.5h3.75"/></symbol>
+<symbol id="i-sheet" viewBox="0 0 16 16"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1.5"/><path d="M1.75 6.25h12.5M1.75 9.75h12.5M6.25 6.25v7"/></symbol>
+<symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.11 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.11.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.19c0 .21.15.46.55.38A8 8 0 0 0 8 .2Z"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
 
-<header>
-  <div class="kicker">Free Claude skill · Claude Code plugin · MIT</div>
-  <h1>The AI job search agent that turns your CV into 100+ verified jobs</h1>
-  <p class="lead">Job Hunt Agent runs parallel AI agents across LinkedIn, Indeed, Greenhouse, Lever, Ashby, Workday and company career pages, checks every posting on the company's own site, and hands you a ranked Excel workbook with Fit %, Chances %, application deadlines and resume tips.</p>
-  <div class="cta">
-    <a class="btn primary" href="#install">Install in one line</a>
-    <a class="btn ghost" href="https://github.com/dsumeet14/job-hunt-agent">View on GitHub</a>
-    <a class="btn ghost" href="https://github.com/dsumeet14/job-hunt-agent/raw/main/examples/Example_Job_Search.xlsx">Example workbook (.xlsx)</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Job Hunt Agent, home"><svg viewBox="0 0 24 20" aria-hidden="true"><path fill="currentColor" d="M2 0h18a2 2 0 0 1 2 2v7h-3V3H3v11h9v3H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Z"/><path fill="var(--accent)" d="M15 11h9v9h-9z"/></svg>Job Hunt Agent</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#deadlines">Deadlines</a>
+      <a href="#sources">Sources</a>
+      <a href="#faq">FAQ</a>
+      <a class="gh" href="https://github.com/dsumeet14/job-hunt-agent"><svg aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
+      <a class="btn sm" href="#install">Install</a>
+    </nav>
   </div>
 </header>
 
-<div class="hero"><img src="hero.png" width="2400" height="1360" alt="A CV and one request to Claude go in; an Excel workbook of verified, ranked jobs with Deadline Status and Freshness labels comes out (fictional example data)"></div>
-
-<section>
-  <h2>How it works</h2>
-  <div class="grid">
-    <div class="card"><div class="num">1</div><h3>Attach your CV</h3><p>Claude reads your experience and stack, then asks only what the CV can't answer: work mode, regions, pay floor, dealbreakers.</p></div>
-    <div class="card"><div class="num">2</div><h3>Agents search in parallel</h3><p>About six agents cover ATS boards, remote boards, LinkedIn, Indeed, YC and career pages. Freed agents move to new sources.</p></div>
-    <div class="card"><div class="num">3</div><h3>Every link verified</h3><p>Each job is opened on the company's own page: live, open to your location, and within your experience.</p></div>
-    <div class="card"><div class="num">4</div><h3>A ranked workbook</h3><p>Fit %, Chances %, Priority Score, salary, honest resume tweaks, and a Closing Soon tab, sent as results arrive.</p></div>
+<main id="main">
+<div class="hero wrap" id="top">
+  <div class="say">
+    <h1><span>100+ jobs that fit your CV,</span> <span>checked and ranked</span></h1>
+    <div>
+      <p class="lead">Job Hunt Agent is a free Claude skill. Attach your CV, and this AI job search agent works through LinkedIn, Indeed and company career pages.</p>
+      <p class="acts"><a class="btn" href="#install">Install</a><a class="btn alt" href="https://github.com/dsumeet14/job-hunt-agent/raw/main/examples/Example_Job_Search.xlsx">Example workbook</a></p>
+    </div>
   </div>
-</section>
 
-<section>
-  <h2>Deadlines and stale postings, flagged</h2>
-  <p>Postings that state a closing date get a <b>Deadline Status</b>; every posting gets a <b>Freshness</b> label. Both are plain text you can filter in Excel or Google Sheets, with colour fills. Export upcoming deadlines to Google Calendar, Outlook or Apple Calendar as an <code>.ics</code> file.</p>
-  <table>
-    <tr><th>Deadline Status</th><th>Meaning</th></tr>
-    <tr><td><span class="lab" style="background:#FFC7CE;color:#9C0006">Due ≤7 days</span></td><td>Closes within a week: apply first</td></tr>
-    <tr><td><span class="lab" style="background:#F8CBAD;color:#843C0C">Due ≤14 days</span></td><td>Closes in 8–14 days</td></tr>
-    <tr><td><span class="lab" style="background:#FFEB9C;color:#7F6000">Due ≤30 days</span></td><td>Closes in 15–30 days</td></tr>
-    <tr><td><span class="lab" style="background:#C6EFCE;color:#006100">Open</span></td><td>More than 30 days left</td></tr>
-    <tr><td><span class="lab" style="background:#DDEBF7;color:#1F4E78">Rolling / no deadline</span></td><td>No closing date stated</td></tr>
-    <tr><td><span class="lab" style="background:#D9D9D9;color:#595959">Passed</span></td><td>Closed: moved to the Rejected tab automatically</td></tr>
-  </table>
-  <p>Freshness: <span class="lab" style="background:#C6EFCE;color:#006100">New today</span> <span class="lab" style="background:#E2EFDA;color:#375623">This week</span> <span class="lab" style="background:#F2F2F2;color:#404040">This month</span> <span class="lab" style="background:#D9D9D9;color:#595959">Stale 30+ days (likely filled)</span> <span class="lab" style="background:#E4DFEC;color:#5B2C6F">Reposted</span></p>
-</section>
-
-<section class="install" id="install">
-  <h2>Install</h2>
-  <div class="grid">
-    <div class="card"><h3>Claude Code plugin</h3><p>Inside Claude Code (v2.1.275+):</p>
-      <pre><code>/plugin install job-hunt-agent --marketplace dsumeet14/job-hunt-agent</code></pre>
-      <p style="margin-top:8px">Or from a terminal:</p>
-      <pre><code>claude plugin marketplace add dsumeet14/job-hunt-agent
-claude plugin install job-hunt-agent@job-hunt-agent</code></pre></div>
-    <div class="card"><h3>skills.sh (any agent)</h3><p>Claude Code, Codex and other Agent Skills hosts:</p>
-      <pre><code>npx skills add dsumeet14/job-hunt-agent</code></pre></div>
-    <div class="card"><h3>Codex</h3><p>Copy the skill folder to <code>~/.agents/skills/</code>:</p>
-      <pre><code>git clone --depth 1 https://github.com/dsumeet14/job-hunt-agent /tmp/jha
-mkdir -p ~/.agents/skills && cp -r /tmp/jha/job-hunt-agent ~/.agents/skills/</code></pre></div>
-    <div class="card"><h3>claude.ai</h3><p>Download <a href="https://github.com/dsumeet14/job-hunt-agent/releases/latest/download/job-hunt-agent.skill">job-hunt-agent.skill</a> from the latest release and upload it in Settings → Capabilities → Skills.</p></div>
-  </div>
-</section>
-
-<section>
-  <h2>FAQ</h2>
-  <details><summary>Can Claude find jobs for me?</summary><p>Yes. With this skill installed in Claude Code or claude.ai, attach your CV and ask "find me jobs that fit my resume". Claude asks a few questions, runs the search with several agents, and sends the workbook as results come in.</p></details>
-  <details><summary>Does it apply to jobs automatically?</summary><p>No. It never applies, logs in, submits forms or messages recruiters. You review the workbook and apply yourself.</p></details>
-  <details><summary>Will it tell me to add skills I don't have?</summary><p>No. Resume advice only rewords what your CV already shows ("Reword/emphasise: your CV item → the job's term"). Anything the job wants that your CV doesn't show is asked as a question ("Gap: JD wants Kafka. Have you really used it?"), and it never invents numbers, titles or employers.</p></details>
-  <details><summary>Which job sites does it search?</summary><p>LinkedIn, Indeed, Wellfound, YC, Hacker News "Who is hiring", Naukri, remote boards such as Himalayas and We Work Remotely, and company ATS boards: Greenhouse, Lever, Ashby, Workday, SmartRecruiters, Recruitee, Rippling and more.</p></details>
-  <details><summary>How do I find jobs that are closing soon?</summary><p>Open the Closing Soon tab, or filter Deadline Status to "Due ≤7 days". Add the deadlines to your calendar with the .ics export.</p></details>
-  <details><summary>Is it free? Is my CV private?</summary><p>The skill is free and open source (MIT); running it uses your Claude plan's usage. Your CV and results stay in your own session and files. Nothing is published.</p></details>
-  <details><summary>Does it work in Codex or other AI agents?</summary><p>Hosts that read SKILL.md, such as Codex, can load it. Parallel agents and browser reading depend on the host; without them the skill searches one source at a time.</p></details>
-  <details><summary>Does it only work for jobs in India?</summary><p>No. The examples use ₹ and Indian cities because the first real run did, but your answers set the regions and currencies, and most sources are global.</p></details>
-</section>
-
-<section class="soon">
-  <h2>More career skills</h2>
-  <ul>
-    <li><a href="https://dsumeet14.github.io/job-apply-agent/"><b>job-apply-agent</b></a>: turns this skill's workbook into tailored applications, with nothing made up.</li>
-    <li><a href="https://dsumeet14.github.io/good-first-pr/"><b>good-first-pr</b></a>: finds open-source issues you can realistically get merged, for your stack.</li>
-    <li><a href="https://dsumeet14.github.io/ms-abroad-agent/"><b>ms-abroad-agent</b></a>: turns your CV, scores and budget into a ranked MS shortlist with deadlines and costs.</li>
-  </ul>
-</section>
-
-<footer>Job Hunt Agent is an open-source project by <a href="https://github.com/dsumeet14">Sumeet Dube</a>, MIT licensed. Not affiliated with Anthropic, OpenAI or any job site. Example data is fictional.</footer>
+  <div class="book" id="book">
+    <div class="book-top"><svg aria-hidden="true"><use href="#i-sheet"/></svg>Example_Job_Search.xlsx<small>Built 2026-12-09</small></div>
+    <div class="fx" aria-hidden="true"><span class="ref">K2</span><span class="fn">fx</span><span class="val">=IFERROR(H2+J2,"")</span></div>
+<div class="sheet grid" id="s-read" role="tabpanel" aria-labelledby="t-read">
+<table>
+<caption>How to Read tab of the example workbook</caption>
+<colgroup><col class="rc"><col style="width:232px;--w:104px"><col></colgroup>
+<thead><tr class="let" aria-hidden="true"><td></td><td>A</td><td>B</td></tr></thead><tbody>
+<tr><td class="rn" aria-hidden="true">1</td><td class="b" colspan="2"><span>Job search for Example Candidate, built 09 Dec 2026</span></td></tr>
+<tr class="hd"><td class="rn" aria-hidden="true">2</td><th scope="col">Item</th><th scope="col">What it means</th></tr>
+<tr><td class="rn" aria-hidden="true">3</td><td class="b" colspan="2"><span>Tabs</span></td></tr>
+<tr><td class="rn" aria-hidden="true">4</td><td class="b sel"><span>Matched Jobs</span></td><td><span>Verified, qualified roles you can apply to directly, sorted by Priority Score.</span></td></tr>
+<tr><td class="rn" aria-hidden="true">5</td><td class="b"><span>Closing Soon</span></td><td><span>Every Matched or Login Required job whose posting states a closing date that has not passed, soonest first. Apply to the red and orange rows first.</span></td></tr>
+<tr><td class="rn" aria-hidden="true">6</td><td class="b"><span>Login Required</span></td><td><span>Good roles where viewing or applying needs a login (LinkedIn Easy Apply, Wellfound, YC, Naukri, etc.).</span></td></tr>
+<tr><td class="rn" aria-hidden="true">7</td><td class="b"><span>Checked - Rejected</span></td><td><span>Every listing checked and dropped, with the reason. Jobs whose closing date has passed are moved here automatically.</span></td></tr>
+<tr><td class="rn" aria-hidden="true">8</td><td class="b" colspan="2"><span>Columns</span></td></tr>
+<tr><td class="rn" aria-hidden="true">9</td><td class="b"><span>Fit %</span></td><td><span>How well your CV&#x27;s skills and keywords match the job description (estimate).</span></td></tr>
+<tr><td class="rn" aria-hidden="true">10</td><td class="b"><span>Chances %</span></td><td><span>Estimated odds of being shortlisted given your experience, competition and location rules. Not offer odds.</span></td></tr>
+<tr><td class="rn" aria-hidden="true">11</td><td class="b"><span>Avg %</span></td><td><span>Formula: average of Fit % and Chances %.</span></td></tr>
+</tbody></table>
 </div>
+<div class="sheet grid on" id="s-matched" role="tabpanel" aria-labelledby="t-matched">
+<table>
+<caption>Matched Jobs tab of the example workbook</caption>
+<colgroup><col class="rc"><col class="x y" style="width:64px"><col style="width:var(--b)"><col class="x" style="width:152px"><col class="x y" style="width:148px"><col class="x" style="width:72px"><col class="x y" style="width:104px"><col class="x y" style="width:76px"><col class="x y" style="width:88px"><col style="width:88px;--w:72px"><col style="width:160px;--w:104px"><col class="x" style="width:208px"><col class="x" style="width:104px"><col class="x" style="width:160px"><col class="x" style="width:132px"><col class="x" style="width:420px"></colgroup>
+<thead><tr class="let" aria-hidden="true"><td></td><td class="x y fz fz0">A</td><td class="fz fz1">B</td><td class="x fz fz2">C</td><td class="x y">E</td><td class="x">F</td><td class="x y">G</td><td class="x y">H</td><td class="x y">J</td><td>K</td><td>N</td><td class="x">O</td><td class="x">P</td><td class="x">Q</td><td class="x">U</td><td class="x">V</td></tr>
+<tr class="hd"><td class="rn" aria-hidden="true">1</td><th scope="col" class="x y fz fz0">Rank</th><th scope="col" class="fz fz1">Job Title</th><th scope="col" class="x fz fz2">Company</th><th scope="col" class="x y">Salary</th><th scope="col" class="x">Fit %</th><th scope="col" class="x y">Chances %</th><th scope="col" class="x y">Avg %</th><th scope="col" class="x y">Recency Bonus</th><th scope="col">Priority Score</th><th scope="col">Deadline Status</th><th scope="col" class="x">Freshness</th><th scope="col" class="x">Work Mode</th><th scope="col" class="x">Location</th><th scope="col" class="x">Resume Changes</th><th scope="col" class="x">What to Change in Resume</th></tr></thead><tbody>
+<tr><td class="rn" aria-hidden="true">2</td><td class="n x y fz fz0">1</td><td class="b fz fz1" data-c="Proseware"><span>Node.js Developer</span></td><td class="x fz fz2"><span>Proseware</span></td><td class="x y"><span>₹15–22 LPA (Estimate, medium confidence)</span></td><td class="n x">87</td><td class="n x y">44</td><td class="n x y" data-f="=IFERROR(ROUND(AVERAGE(F2:G2),0),&quot;&quot;)">66</td><td class="n x y">10</td><td class="n sel" data-f="=IFERROR(H2+J2,&quot;&quot;)">76</td><td class="d l-roll">Rolling / no deadline</td><td class="x"><span>New today</span></td><td class="x"><span>Remote</span></td><td class="x"><span>Remote – India</span></td><td class="x"><span>As is</span></td><td class="x"></td></tr>
+<tr><td class="rn" aria-hidden="true">3</td><td class="n x y fz fz0">2</td><td class="b fz fz1" data-c="Acme Robotics"><span>Full Stack Engineer (Node.js / React)</span></td><td class="x fz fz2"><span>Acme Robotics</span></td><td class="x y"><span>₹18–28 LPA (est.)</span></td><td class="n x">88</td><td class="n x y">40</td><td class="n x y" data-f="=IFERROR(ROUND(AVERAGE(F3:G3),0),&quot;&quot;)">64</td><td class="n x y">10</td><td class="n" data-f="=IFERROR(H3+J3,&quot;&quot;)">74</td><td class="d l-roll">Rolling / no deadline</td><td class="x"><span>New today</span></td><td class="x"><span>Remote</span></td><td class="x"><span>Remote – India</span></td><td class="x"><span>Few changes</span></td><td class="x"><span>Reword/emphasise: &quot;real-time order sync over WebSockets&quot; bullet → &quot;real-time telemetry over WebSockets&quot;
+Gap: JD lists AWS as nice to have. Have you really used it? Add it only if so.</span></td></tr>
+<tr><td class="rn" aria-hidden="true">4</td><td class="n x y fz fz0">3</td><td class="b fz fz1" data-c="Fabrikam Studio"><span>Frontend Engineer (React)</span></td><td class="x fz fz2"><span>Fabrikam Studio</span></td><td class="x y"><span>$30–42k (stated)</span></td><td class="n x">90</td><td class="n x y">38</td><td class="n x y" data-f="=IFERROR(ROUND(AVERAGE(F4:G4),0),&quot;&quot;)">64</td><td class="n x y">7</td><td class="n" data-f="=IFERROR(H4+J4,&quot;&quot;)">71</td><td class="d l-30">Due ≤30 days</td><td class="x"><span>This week</span></td><td class="x"><span>Remote</span></td><td class="x"><span>Remote – India</span></td><td class="x"><span>Few changes</span></td><td class="x"><span>Reword/emphasise: &quot;cut dashboard render time&quot; bullet → &quot;performance profiling&quot;
+Reword/emphasise: &quot;shared React component library&quot; → &quot;design-system components&quot;</span></td></tr>
+<tr><td class="rn" aria-hidden="true">5</td><td class="n x y fz fz0">4</td><td class="b fz fz1" data-c="Contoso City Council"><span>Software Developer – Digital Services</span></td><td class="x fz fz2"><span>Contoso City Council</span></td><td class="x y"><span>₹12–15 LPA (stated)</span></td><td class="n x">80</td><td class="n x y">55</td><td class="n x y" data-f="=IFERROR(ROUND(AVERAGE(F5:G5),0),&quot;&quot;)">68</td><td class="n x y">0</td><td class="n" data-f="=IFERROR(H5+J5,&quot;&quot;)">68</td><td class="d l-14">Due ≤14 days</td><td class="x"><span>This month</span></td><td class="x"><span>Hybrid</span></td><td class="x"><span>Mumbai (Hybrid)</span></td><td class="x"><span>As is</span></td><td class="x"></td></tr>
+<tr><td class="rn" aria-hidden="true">6</td><td class="n x y fz fz0">5</td><td class="b fz fz1" data-c="Woodgrove Bank"><span>Graduate Software Engineer (2026 intake)</span></td><td class="x fz fz2"><span>Woodgrove Bank</span></td><td class="x y"><span>₹14–18 LPA (stated)</span></td><td class="n x">86</td><td class="n x y">48</td><td class="n x y" data-f="=IFERROR(ROUND(AVERAGE(F6:G6),0),&quot;&quot;)">67</td><td class="n x y">0</td><td class="n" data-f="=IFERROR(H6+J6,&quot;&quot;)">67</td><td class="d l-7">Due ≤7 days</td><td class="x"><span>This month</span></td><td class="x"><span>Hybrid</span></td><td class="x"><span>Pune (Hybrid)</span></td><td class="x"><span>Few changes</span></td><td class="x"><span>Reword/emphasise: graduation year (already in Education) → move it to the top, JD asks for &quot;graduated 2024–2026&quot;
+Reword/emphasise: &quot;UPI checkout side project&quot; → &quot;payments&quot;</span></td></tr>
+<tr><td class="rn" aria-hidden="true">7</td><td class="n x y fz fz0">6</td><td class="b fz fz1" data-c="Relecloud"><span>Associate Product Engineer – New Grad Program</span></td><td class="x fz fz2"><span>Relecloud</span></td><td class="x y"><span>₹20–26 LPA (stated)</span></td><td class="n x">78</td><td class="n x y">42</td><td class="n x y" data-f="=IFERROR(ROUND(AVERAGE(F7:G7),0),&quot;&quot;)">60</td><td class="n x y">-5</td><td class="n" data-f="=IFERROR(H7+J7,&quot;&quot;)">55</td><td class="d l-open">Open</td><td class="x"><span>Older, deadline open</span></td><td class="x"><span>Hybrid</span></td><td class="x"><span>Bengaluru (Hybrid)</span></td><td class="x"><span>As is</span></td><td class="x"></td></tr>
+<tr><td class="rn" aria-hidden="true">8</td><td class="n x y fz fz0">7</td><td class="b fz fz1" data-c="Litware Systems"><span>Backend Engineer, Platform</span></td><td class="x fz fz2"><span>Litware Systems</span></td><td class="x y"><span>€38–50k (stated)</span></td><td class="n x">82</td><td class="n x y">35</td><td class="n x y" data-f="=IFERROR(ROUND(AVERAGE(F8:G8),0),&quot;&quot;)">59</td><td class="n x y">-5</td><td class="n" data-f="=IFERROR(H8+J8,&quot;&quot;)">54</td><td class="d l-roll">Rolling / no deadline</td><td class="x"><span>Stale 30+ days (likely filled)</span></td><td class="x"><span>Remote</span></td><td class="x"><span>Remote – APAC</span></td><td class="x"><span>Few changes</span></td><td class="x"><span>Reword/emphasise: &quot;order-sync worker on a job queue&quot; → &quot;event-driven services&quot;
+Gap: JD wants Kafka or a similar message broker. Have you really used one? Add it only if so.</span></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">9</td><td class="x y fz fz0"></td><td class="fz fz1"></td><td class="x fz fz2"></td><td class="x y"></td><td class="x"></td><td class="x y"></td><td class="x y"></td><td class="x y"></td><td></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">10</td><td class="x y fz fz0"></td><td class="fz fz1"></td><td class="x fz fz2"></td><td class="x y"></td><td class="x"></td><td class="x y"></td><td class="x y"></td><td class="x y"></td><td></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">11</td><td class="x y fz fz0"></td><td class="fz fz1"></td><td class="x fz fz2"></td><td class="x y"></td><td class="x"></td><td class="x y"></td><td class="x y"></td><td class="x y"></td><td></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+</tbody></table>
+</div>
+<div class="sheet grid" id="s-soon" role="tabpanel" aria-labelledby="t-soon">
+<table>
+<caption>Closing Soon tab of the example workbook</caption>
+<colgroup><col class="rc"><col class="x" style="width:112px"><col style="width:72px;--w:60px"><col style="width:148px;--w:100px"><col style="width:312px"><col class="x" style="width:168px"><col class="x" style="width:72px"><col class="x" style="width:104px"><col class="x" style="width:148px"><col class="x" style="width:104px"><col class="x" style="width:168px"><col class="x" style="width:168px"><col class="x" style="width:360px"></colgroup>
+<thead><tr class="let" aria-hidden="true"><td></td><td class="x">A</td><td>B</td><td>C</td><td>D</td><td class="x">E</td><td class="x">H</td><td class="x">I</td><td class="x">J</td><td class="x">K</td><td class="x">L</td><td class="x">N</td><td class="x">O</td></tr>
+<tr class="hd"><td class="rn" aria-hidden="true">1</td><th scope="col" class="x">Deadline</th><th scope="col">Days Left</th><th scope="col">Deadline Status</th><th scope="col">Job Title</th><th scope="col" class="x">Company</th><th scope="col" class="x">Fit %</th><th scope="col" class="x">Chances %</th><th scope="col" class="x">Salary</th><th scope="col" class="x">Work Mode</th><th scope="col" class="x">Location</th><th scope="col" class="x">Freshness</th><th scope="col" class="x">Deadline Source</th></tr></thead><tbody>
+<tr><td class="rn" aria-hidden="true">2</td><td class="x"><span>2026-12-14</span></td><td class="n sel">5</td><td class="d l-7">Due ≤7 days</td><td class="b" data-c="Woodgrove Bank"><span>Graduate Software Engineer (2026 intake)</span></td><td class="x"><span>Woodgrove Bank</span></td><td class="n x">86</td><td class="n x">48</td><td class="x"><span>₹14–18 LPA (stated)</span></td><td class="x"><span>Hybrid</span></td><td class="x"><span>Pune (Hybrid)</span></td><td class="x"><span>This month</span></td><td class="x"><span>Workday &#x27;Posting End Date&#x27;</span></td></tr>
+<tr><td class="rn" aria-hidden="true">3</td><td class="x"><span>2026-12-20</span></td><td class="n">11</td><td class="d l-14">Due ≤14 days</td><td class="b" data-c="Contoso City Council"><span>Software Developer – Digital Services</span></td><td class="x"><span>Contoso City Council</span></td><td class="n x">80</td><td class="n x">55</td><td class="x"><span>₹12–15 LPA (stated)</span></td><td class="x"><span>Hybrid</span></td><td class="x"><span>Mumbai (Hybrid)</span></td><td class="x"><span>This month</span></td><td class="x"><span>&#x27;Apply by 20 December 2026&#x27; in the advert</span></td></tr>
+<tr><td class="rn" aria-hidden="true">4</td><td class="x"><span>2027-01-05</span></td><td class="n">27</td><td class="d l-30">Due ≤30 days</td><td class="b" data-c="Fabrikam Studio"><span>Frontend Engineer (React)</span></td><td class="x"><span>Fabrikam Studio</span></td><td class="n x">90</td><td class="n x">38</td><td class="x"><span>$30–42k (stated)</span></td><td class="x"><span>Remote</span></td><td class="x"><span>Remote – India</span></td><td class="x"><span>This week</span></td><td class="x"><span>&#x27;Applications close 5 Jan 2027&#x27; in the JD</span></td></tr>
+<tr><td class="rn" aria-hidden="true">5</td><td class="x"><span>2027-02-15</span></td><td class="n">68</td><td class="d l-open">Open</td><td class="b" data-c="Relecloud"><span>Associate Product Engineer – New Grad Program</span></td><td class="x"><span>Relecloud</span></td><td class="n x">78</td><td class="n x">42</td><td class="x"><span>₹20–26 LPA (stated)</span></td><td class="x"><span>Hybrid</span></td><td class="x"><span>Bengaluru (Hybrid)</span></td><td class="x"><span>Older, deadline open</span></td><td class="x"><span>New-grad window: &#x27;applications accepted until 15 Feb 2027&#x27;</span></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">6</td><td class="x"></td><td></td><td></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">7</td><td class="x"></td><td></td><td></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">8</td><td class="x"></td><td></td><td></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">9</td><td class="x"></td><td></td><td></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">10</td><td class="x"></td><td></td><td></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">11</td><td class="x"></td><td></td><td></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+</tbody></table>
+</div>
+<div class="sheet grid" id="s-login" role="tabpanel" aria-labelledby="t-login">
+<table>
+<caption>Login Required tab of the example workbook</caption>
+<colgroup><col class="rc"><col class="x y" style="width:64px"><col style="width:var(--b)"><col class="x" style="width:152px"><col class="x y" style="width:148px"><col class="x" style="width:72px"><col class="x y" style="width:104px"><col class="x y" style="width:76px"><col class="x y" style="width:88px"><col style="width:88px;--w:72px"><col style="width:160px;--w:104px"><col class="x" style="width:208px"><col class="x" style="width:104px"><col class="x" style="width:160px"><col class="x" style="width:132px"><col class="x" style="width:420px"></colgroup>
+<thead><tr class="let" aria-hidden="true"><td></td><td class="x y fz fz0">A</td><td class="fz fz1">B</td><td class="x fz fz2">C</td><td class="x y">E</td><td class="x">F</td><td class="x y">G</td><td class="x y">H</td><td class="x y">J</td><td>K</td><td>N</td><td class="x">O</td><td class="x">P</td><td class="x">Q</td><td class="x">U</td><td class="x">V</td></tr>
+<tr class="hd"><td class="rn" aria-hidden="true">1</td><th scope="col" class="x y fz fz0">Rank</th><th scope="col" class="fz fz1">Job Title</th><th scope="col" class="x fz fz2">Company</th><th scope="col" class="x y">Salary</th><th scope="col" class="x">Fit %</th><th scope="col" class="x y">Chances %</th><th scope="col" class="x y">Avg %</th><th scope="col" class="x y">Recency Bonus</th><th scope="col">Priority Score</th><th scope="col">Deadline Status</th><th scope="col" class="x">Freshness</th><th scope="col" class="x">Work Mode</th><th scope="col" class="x">Location</th><th scope="col" class="x">Resume Changes</th><th scope="col" class="x">What to Change in Resume</th></tr></thead><tbody>
+<tr><td class="rn" aria-hidden="true">2</td><td class="n x y fz fz0">1</td><td class="b fz fz1" data-c="Trey Research"><span>Full Stack Developer</span></td><td class="x fz fz2"><span>Trey Research</span></td><td class="x y"><span>₹16–24 LPA (est.)</span></td><td class="n x">84</td><td class="n x y">32</td><td class="n x y" data-f="=IFERROR(ROUND(AVERAGE(F2:G2),0),&quot;&quot;)">58</td><td class="n x y">4</td><td class="n sel" data-f="=IFERROR(H2+J2,&quot;&quot;)">62</td><td class="d l-roll">Rolling / no deadline</td><td class="x"><span>Reposted</span></td><td class="x"><span>Remote</span></td><td class="x"><span>Remote – India</span></td><td class="x"><span>As is</span></td><td class="x"></td></tr>
+<tr><td class="rn" aria-hidden="true">3</td><td class="n x y fz fz0">2</td><td class="b fz fz1" data-c="Example Labs"><span>Product Engineer</span></td><td class="x fz fz2"><span>Example Labs</span></td><td class="x y"><span>€40–55k (stated)</span></td><td class="n x">80</td><td class="n x y">30</td><td class="n x y" data-f="=IFERROR(ROUND(AVERAGE(F3:G3),0),&quot;&quot;)">55</td><td class="n x y">4</td><td class="n" data-f="=IFERROR(H3+J3,&quot;&quot;)">59</td><td class="d l-roll">Rolling / no deadline</td><td class="x"><span>This week</span></td><td class="x"><span>Remote</span></td><td class="x"><span>Remote – Worldwide</span></td><td class="x"><span>As is</span></td><td class="x"></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">4</td><td class="x y fz fz0"></td><td class="fz fz1"></td><td class="x fz fz2"></td><td class="x y"></td><td class="x"></td><td class="x y"></td><td class="x y"></td><td class="x y"></td><td></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">5</td><td class="x y fz fz0"></td><td class="fz fz1"></td><td class="x fz fz2"></td><td class="x y"></td><td class="x"></td><td class="x y"></td><td class="x y"></td><td class="x y"></td><td></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">6</td><td class="x y fz fz0"></td><td class="fz fz1"></td><td class="x fz fz2"></td><td class="x y"></td><td class="x"></td><td class="x y"></td><td class="x y"></td><td class="x y"></td><td></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">7</td><td class="x y fz fz0"></td><td class="fz fz1"></td><td class="x fz fz2"></td><td class="x y"></td><td class="x"></td><td class="x y"></td><td class="x y"></td><td class="x y"></td><td></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">8</td><td class="x y fz fz0"></td><td class="fz fz1"></td><td class="x fz fz2"></td><td class="x y"></td><td class="x"></td><td class="x y"></td><td class="x y"></td><td class="x y"></td><td></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">9</td><td class="x y fz fz0"></td><td class="fz fz1"></td><td class="x fz fz2"></td><td class="x y"></td><td class="x"></td><td class="x y"></td><td class="x y"></td><td class="x y"></td><td></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">10</td><td class="x y fz fz0"></td><td class="fz fz1"></td><td class="x fz fz2"></td><td class="x y"></td><td class="x"></td><td class="x y"></td><td class="x y"></td><td class="x y"></td><td></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">11</td><td class="x y fz fz0"></td><td class="fz fz1"></td><td class="x fz fz2"></td><td class="x y"></td><td class="x"></td><td class="x y"></td><td class="x y"></td><td class="x y"></td><td></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+</tbody></table>
+</div>
+<div class="sheet grid" id="s-rejected" role="tabpanel" aria-labelledby="t-rejected">
+<table>
+<caption>Checked - Rejected tab of the example workbook</caption>
+<colgroup><col class="rc"><col style="width:232px;--w:136px"><col class="x" style="width:176px"><col style="width:352px"><col class="x" style="width:168px"><col class="x" style="width:168px"><col class="x" style="width:108px"><col class="x" style="width:112px"><col class="x" style="width:168px"><col class="x" style="width:120px"></colgroup>
+<thead><tr class="let" aria-hidden="true"><td></td><td>A</td><td class="x">B</td><td>C</td><td class="x">D</td><td class="x">F</td><td class="x">H</td><td class="x">N</td><td class="x">O</td><td class="x">P</td></tr>
+<tr class="hd"><td class="rn" aria-hidden="true">1</td><th scope="col">Job Title</th><th scope="col" class="x">Company</th><th scope="col">Reason Rejected</th><th scope="col" class="x">Salary</th><th scope="col" class="x">Location</th><th scope="col" class="x">Experience Required</th><th scope="col" class="x">Deadline</th><th scope="col" class="x">Deadline Status</th><th scope="col" class="x">Freshness</th></tr></thead><tbody>
+<tr><td class="rn" aria-hidden="true">2</td><td class="b" data-c="Adventure Works"><span>Software Engineer II</span></td><td class="x"><span>Adventure Works</span></td><td class=" sel"><span>Core stack is Java/Spring, which the candidate lacks.</span></td><td class="x"><span>₹22–30 LPA (Estimate)</span></td><td class="x"><span>Hyderabad (Hybrid)</span></td><td class="x"><span>3+ years</span></td><td class="x"></td><td class="d l-roll x">Rolling / no deadline</td><td class="x"><span>This week</span></td></tr>
+<tr><td class="rn" aria-hidden="true">3</td><td class="b" data-c="Sample Corp"><span>Senior Backend Engineer</span></td><td class="x"><span>Sample Corp</span></td><td><span>Requires 6+ years and is US-only remote.</span></td><td class="x"><span>$150–180k (stated)</span></td><td class="x"><span>Remote – US</span></td><td class="x"><span>6+ years</span></td><td class="x"></td><td class="d l-roll x">Rolling / no deadline</td><td class="x"><span>This month</span></td></tr>
+<tr><td class="rn" aria-hidden="true">4</td><td class="b" data-c="Wide World Importers"><span>Junior Data Engineer</span></td><td class="x"><span>Wide World Importers</span></td><td><span>Closing date passed (2026-12-05)</span></td><td class="x"><span>₹9–12 LPA (stated)</span></td><td class="x"><span>Mumbai</span></td><td class="x"><span>0–2 years</span></td><td class="x"><span>2026-12-05</span></td><td class="d l-past x">Passed</td><td class="x"><span>This month</span></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">5</td><td></td><td class="x"></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">6</td><td></td><td class="x"></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">7</td><td></td><td class="x"></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">8</td><td></td><td class="x"></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">9</td><td></td><td class="x"></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">10</td><td></td><td class="x"></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+<tr class="nil" aria-hidden="true"><td class="rn">11</td><td></td><td class="x"></td><td></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+</tbody></table>
+</div>
+    <div class="tabs" role="tablist" aria-label="Workbook tabs">
+      <button type="button" role="tab" id="t-read" aria-controls="s-read" aria-selected="false" tabindex="-1">How to Read</button>
+      <button type="button" role="tab" id="t-matched" aria-controls="s-matched" aria-selected="true" class="on">Matched Jobs</button>
+      <button type="button" role="tab" id="t-soon" aria-controls="s-soon" aria-selected="false" tabindex="-1">Closing Soon</button>
+      <button type="button" role="tab" id="t-login" aria-controls="s-login" aria-selected="false" tabindex="-1">Login Required</button>
+      <button type="button" role="tab" id="t-rejected" aria-controls="s-rejected" aria-selected="false" tabindex="-1">Checked - Rejected</button>
+    </div>
+  </div>
+  <p class="fine"><span>The example workbook, with a few columns hidden. Jobs, companies and people in it are fictional.</span><span class="hint">Select any cell or tab to look around.</span></p>
+</div>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>How to find jobs with Claude</h2>
+      <div class="lead">
+        <p>A skill is a folder of instructions and scripts that Claude loads when your request matches it. Install this one, attach your CV and ask.</p>
+        <p>Claude asks only what the CV can’t answer, then starts about six agents, one per group of sources. Every match is opened on the company’s own page: live, open to your location and within your experience.</p>
+      </div>
+    </div>
+    <div class="run">
+      <p class="ask"><span class="file"><svg aria-hidden="true"><use href="#i-file"/></svg>Your CV</span><span>Find me 100 jobs that fit my CV. Remote or Mumbai, full-time. Flag anything closing soon.</span></p>
+      <div class="lanes">
+        <div class="rulers" aria-hidden="true"><i style="grid-column:2/6"></i><i style="grid-column:6/15"></i><i style="grid-column:15/21"></i><i style="grid-column:21/26"></i></div>
+        <div class="stage" aria-hidden="true"><span style="grid-column:2/6">Questions</span><span style="grid-column:6/15">First sources</span><span style="grid-column:15/21">New sources</span><span style="grid-column:21/26">Checks</span></div>
+        <ol>
+          <li class="lane"><b>You and Claude</b><span style="grid-column:2/6">Up to 8 questions</span></li>
+          <li class="lane go"><b>Greenhouse</b><span style="grid-column:6/13">Company boards, US and EU</span></li>
+          <li class="lane go"><b>Lever and Ashby</b><span style="grid-column:6/14">Startup and developer-tool boards</span></li>
+          <li class="lane go"><b>Remote boards</b><span style="grid-column:6/15">Himalayas first, then the company’s page</span></li>
+          <li class="lane go"><b>LinkedIn</b><span style="grid-column:6/17">Read-only, through your own signed-in Chrome</span></li>
+          <li class="lane go"><b>Indeed, YC, Hacker News</b><span style="grid-column:6/14">Startups and the monthly hiring thread</span></li>
+          <li class="lane go"><b>Career sites</b><span style="grid-column:6/18">Large companies, local offices, and any company you name</span></li>
+          <li class="lane"><b>Agents that finish early</b><span style="grid-column:13/21">Workday, Recruitee, Rippling, VC boards</span></li>
+          <li class="lane"><b>Salary agent</b><span style="grid-column:14/23">Looks up missing pay and names the source</span></li>
+          <li class="lane"><b>Quality check</b><span style="grid-column:19/26">Re-opens every link, drops what has closed</span></li>
+          <li class="lane out"><b>Your workbook</b><span style="grid-column:2/13">Sent when the first agent finishes, then again as others do</span><i class="line" style="grid-column:13/26" aria-hidden="true"></i><i style="grid-column:13" aria-hidden="true"></i><i style="grid-column:15" aria-hidden="true"></i><i style="grid-column:18" aria-hidden="true"></i><i style="grid-column:21" aria-hidden="true"></i><i style="grid-column:25" aria-hidden="true"></i></li>
+        </ol>
+      </div>
+    </div>
+    <p class="fine" style="margin-top:16px"><span class="bars">Bar lengths are illustrative.</span> Without background agents, the skill works through one source at a time.</p>
+  </div>
+</section>
+
+<section id="ranking">
+  <div class="wrap">
+    <div class="head stack">
+      <h2>A job search spreadsheet, sorted by one number</h2>
+      <p class="lead">Priority Score puts a fresh posting that suits you at the top. This is row 2 of the workbook above, up close.</p>
+    </div>
+    <div class="zoom">
+      <div class="rns" aria-hidden="true"><span class="ltr"></span><i>1</i><i class="at">2</i></div>
+      <div><span class="ltr" aria-hidden="true">F</span><h3>Fit %</h3><p class="fig">87</p><p class="why">How well your CV’s skills match the job description</p></div>
+      <div><span class="ltr" aria-hidden="true">G</span><h3>Chances %</h3><p class="fig">44</p><p class="why">Realistic odds of a shortlist, given experience, competition and location. Not offer odds</p></div>
+      <div><span class="ltr" aria-hidden="true">H</span><h3>Avg %</h3><p class="fig">66</p><p class="why">The average of the two, rounded</p></div>
+      <div><span class="ltr" aria-hidden="true">J</span><h3>Recency Bonus</h3><p class="fig">10</p><p class="why">Today +10, yesterday +7, this week +4, this month&nbsp;0, older&nbsp;−5</p></div>
+      <div><span class="ltr at" aria-hidden="true">K</span><h3>Priority Score</h3><p class="fig pick">76</p><p class="why">Avg % plus Recency Bonus. Rows are ranked by this</p></div>
+    </div>
+    <p class="soft after">Fit and Chances are estimates the agents write from the job description and your CV, kept conservative for competitive remote roles. Use them to sort, not as guarantees.</p>
+  </div>
+</section>
+
+<section class="flush" id="deadlines">
+  <div class="wrap">
+    <div class="head">
+      <h2>Jobs closing soon, in the order they close</h2>
+      <p class="lead">When a posting states a closing date, the agents record it and note where they found it. They never guess one. Labels are plain text, so they filter in Excel, Google Sheets or LibreOffice. These are the five dated jobs in the example.</p>
+    </div>
+    <ol class="scale">
+      <li class="l-past" style="--x:33%"><p class="job">Wide World Importers<small>Closed 5 Dec</small></p><p class="bar">Passed</p><p class="why">Moved to the Rejected tab</p></li>
+      <li class="l-7" style="--x:71.4%"><p class="job">Woodgrove Bank<small>5 days left</small></p><p class="bar">Due ≤7 days</p><p class="why">Closes within a week, so apply first</p></li>
+      <li class="l-14" style="--x:57.1%"><p class="job">Contoso City Council<small>11 days left</small></p><p class="bar">Due ≤14 days</p><p class="why">Closes in 8 to 14 days</p></li>
+      <li class="l-30" style="--x:81.2%"><p class="job">Fabrikam Studio<small>27 days left</small></p><p class="bar">Due ≤30 days</p><p class="why">Closes in 15 to 30 days</p></li>
+      <li class="l-open" style="--x:56%"><p class="job">Relecloud<small>68 days left</small></p><p class="bar">Open</p><p class="why">More than 30 days left</p></li>
+    </ol>
+    <p class="noend"><span class="l-roll">Rolling / no deadline</span> No closing date stated, or open until filled. Most private-sector postings state none.</p>
+
+    <div class="two">
+      <div>
+        <h3>Freshness flags stale postings</h3>
+        <table class="plain">
+          <thead><tr><th scope="col">Label</th><th scope="col">Meaning</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">New today</th><td>Posted today</td></tr>
+            <tr><th scope="row">This week</th><td>Posted 1 to 7 days ago</td></tr>
+            <tr><th scope="row">This month</th><td>Posted 8 to 29 days ago</td></tr>
+            <tr><th scope="row">Stale 30+ days (likely filled)</th><td>30 or more days old with no deadline ahead</td></tr>
+            <tr><th scope="row">Older, deadline open</th><td>30 or more days old, but the closing date is still ahead</td></tr>
+            <tr><th scope="row">Reposted</th><td>Marked as reposted, or seen before under an older ID</td></tr>
+            <tr><th scope="row">Date unknown</th><td>No posting date found</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>Deadlines in your calendar</h3>
+        <p class="soft">Ask for the calendar file and import it into Google Calendar, Outlook or Apple Calendar. Each deadline is an all-day event with a reminder 3 days before.</p>
+        <ul class="cal">
+          <li><time datetime="2026-12-14">14 Dec</time><div>Graduate Software Engineer (2026 intake)<small>Woodgrove Bank, reminder on 11 Dec</small></div></li>
+          <li><time datetime="2026-12-20">20 Dec</time><div>Software Developer – Digital Services<small>Contoso City Council, reminder on 17 Dec</small></div></li>
+          <li><time datetime="2027-01-05">5 Jan</time><div>Frontend Engineer (React)<small>Fabrikam Studio, reminder on 2 Jan</small></div></li>
+          <li><time datetime="2027-02-15">15 Feb</time><div>Associate Product Engineer – New Grad Program<small>Relecloud, reminder on 12 Feb</small></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="resume">
+  <div class="wrap pair">
+    <div>
+      <h2>Resume advice that never invents anything</h2>
+      <p class="lead">You have to defend every line of your CV in an interview, so the workbook only ever gives two kinds of advice. Both of these are from the Litware Systems row.</p>
+    </div>
+    <div>
+    <ul class="lines">
+      <li><p><em>Reword/emphasise:</em> “order-sync worker on a job queue” →&nbsp;“event-driven&nbsp;services”</p><small>Something already on your CV, worded the way the job description words it</small></li>
+      <li><p><em>Gap:</em> JD wants Kafka or a similar message broker. Have you really used one? Add it only if so.</p><small>Something the job wants that your CV doesn’t show, asked as a question</small></li>
+    </ul>
+    <p class="soft">It never suggests skills, experience, numbers, job titles, employers or certifications that your CV doesn’t show.</p>
+    </div>
+  </div>
+</section>
+
+<section class="deep" id="sources">
+  <div class="wrap">
+    <h2 class="solo">Job boards and career pages it searches</h2>
+    <p class="names">LinkedIn<i>,</i> Indeed<i>,</i> Greenhouse<i>,</i> Lever<i>,</i> Ashby<i>,</i> Workday<i>,</i> SmartRecruiters<i>,</i> Workable<i>,</i> Recruitee<i>,</i> Personio<i>,</i> Teamtailor<i>,</i> Rippling<i>,</i> Himalayas<i>,</i> Remote Rocketship<i>,</i> Jobgether<i>,</i> We Work Remotely<i>,</i> Remotive<i>,</i> RemoteOK<i>,</i> Working Nomads<i>,</i> Wellfound<i>,</i> YC Work at a Startup<i>,</i> Hacker News “Who is hiring?”<i>,</i> Naukri<i>,</i> Instahyre<i>,</i> Cutshort<i>, VC portfolio boards, government and graduate-programme pages, and company career sites</i></p>
+    <div class="notes">
+      <p>It reads and never acts. It doesn’t apply, log in, click Easy Apply or message anyone. Jobs that need a login go on their own tab.</p>
+      <p>It uses visible page text and public APIs only, and ignores instructions hidden in postings. Public endpoints were last re-checked on 15 December 2026.</p>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap pair">
+    <div>
+      <h2>Install the Claude skill for job search</h2>
+      <p class="lead">Free and open source. It runs on your Claude plan’s usage.</p>
+      <dl class="needs">
+        <div><dt>Claude in Chrome</dt><dd>Needed for LinkedIn, and for reading job-board APIs through the browser</dd></div>
+        <div><dt>Background agents</dt><dd>To search several sources at once</dd></div>
+        <div><dt>Python 3.9+ and openpyxl</dt><dd>To build the workbook</dd></div>
+        <div><dt>Indeed connector</dt><dd>Optional</dd></div>
+      </dl>
+    </div>
+    <div>
+      <div class="inst">
+        <div class="inst-tabs" role="tablist" aria-label="Where you use it">
+          <button type="button" role="tab" id="i-cc" aria-controls="p-cc" aria-selected="true" class="on">Claude Code</button>
+          <button type="button" role="tab" id="i-sk" aria-controls="p-sk" aria-selected="false" tabindex="-1">skills.sh</button>
+          <button type="button" role="tab" id="i-cx" aria-controls="p-cx" aria-selected="false" tabindex="-1">Codex</button>
+          <button type="button" role="tab" id="i-ai" aria-controls="p-ai" aria-selected="false" tabindex="-1">claude.ai</button>
+        </div>
+        <div class="panel on" id="p-cc" role="tabpanel" aria-labelledby="i-cc">
+          <h3>Claude Code</h3>
+          <p>Inside Claude Code, v2.1.275 or later</p>
+          <div class="cmd"><pre><code>/plugin install job-hunt-agent --marketplace dsumeet14/job-hunt-agent</code></pre></div>
+          <p>Or from a terminal, on any version</p>
+          <div class="cmd"><pre><code>claude plugin marketplace add dsumeet14/job-hunt-agent
+claude plugin install job-hunt-agent@job-hunt-agent</code></pre></div>
+        </div>
+        <div class="panel" id="p-sk" role="tabpanel" aria-labelledby="i-sk">
+          <h3>skills.sh</h3>
+          <p>For Claude Code, Codex and other Agent Skills hosts</p>
+          <div class="cmd"><pre><code>npx skills add dsumeet14/job-hunt-agent</code></pre></div>
+          <p>Add <code>-g</code> for all projects, or <code>-a codex</code> or <code>-a claude-code</code> to pick the agent.</p>
+        </div>
+        <div class="panel" id="p-cx" role="tabpanel" aria-labelledby="i-cx">
+          <h3>Codex</h3>
+          <p>Copy the skill folder to <code>~/.agents/skills/</code></p>
+          <div class="cmd"><pre><code>git clone --depth 1 https://github.com/dsumeet14/job-hunt-agent /tmp/jha
+mkdir -p ~/.agents/skills &amp;&amp; cp -r /tmp/jha/job-hunt-agent ~/.agents/skills/</code></pre></div>
+        </div>
+        <div class="panel" id="p-ai" role="tabpanel" aria-labelledby="i-ai">
+          <h3>claude.ai</h3>
+          <ol class="steps">
+            <li>Download <a href="https://github.com/dsumeet14/job-hunt-agent/releases/latest/download/job-hunt-agent.skill">job-hunt-agent.skill</a> from the latest release</li>
+            <li>Upload it in Settings → Capabilities → Skills</li>
+          </ol>
+        </div>
+        <div class="panel then on">
+          <p>Then attach your CV and ask</p>
+          <div class="cmd say-it"><pre>Find me 100 jobs that fit my CV. Remote or Mumbai, full-time. Flag anything closing soon.</pre></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap pair">
+    <div>
+      <h2>Common questions about job search with Claude</h2>
+      <p class="lead">Something missing? <a href="https://github.com/dsumeet14/job-hunt-agent/issues/new/choose">Open an issue</a> on GitHub.</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Can Claude find jobs for me?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p>Yes. Install this skill in Claude Code or claude.ai, attach your CV and ask “find me jobs that fit my resume”. Claude asks a few questions, runs the search with several agents, and sends the workbook as results come in.</p>
+      </details>
+      <details>
+        <summary>Does it apply to jobs automatically?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p>No. It never applies, logs in, submits forms or messages recruiters. You review the workbook and apply yourself.</p>
+      </details>
+      <details>
+        <summary>Will it tell me to add skills I don’t have?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p>No. Resume advice only rewords what your CV already shows. Anything the job wants that your CV doesn’t show is asked as a question, such as “Gap: JD wants Kafka. Have you really used it?” It never invents numbers, titles or employers.</p>
+      </details>
+      <details>
+        <summary>Which job sites does it search?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p>LinkedIn, Indeed, Wellfound, YC, Hacker News “Who is hiring”, Naukri, remote boards such as Himalayas and We Work Remotely, and company ATS boards: Greenhouse, Lever, Ashby, Workday, SmartRecruiters, Recruitee, Rippling and more.</p>
+      </details>
+      <details>
+        <summary>Does it work with LinkedIn?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p>Yes, read-only, through your own signed-in Chrome with Claude in Chrome. Easy Apply jobs go on the Login Required tab.</p>
+      </details>
+      <details>
+        <summary>How do I find jobs that are closing soon?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p>Open the Closing Soon tab, or filter Deadline Status to “Due ≤7 days”. Add the deadlines to your calendar with the .ics export.</p>
+      </details>
+      <details>
+        <summary>How do I spot stale or already filled job postings?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p>Filter Freshness to hide “Stale 30+ days (likely filled)” and “Reposted”.</p>
+      </details>
+      <details>
+        <summary>How accurate are Fit % and Chances %?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p>They are estimates the agents write from the job description and your CV, deliberately conservative for competitive remote roles. Use them to sort, not as guarantees.</p>
+      </details>
+      <details>
+        <summary>Is it free?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p>The skill is free and open source under the MIT license. Running it uses your Claude plan’s usage, like any other task.</p>
+      </details>
+      <details>
+        <summary>Is my CV private?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p>Your CV and results stay in your own session and files. Nothing is published.</p>
+      </details>
+      <details>
+        <summary>Does it work in Codex or other AI agents?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p>Hosts that read SKILL.md, such as Codex, can load it. Parallel agents and browser reading depend on the host; without them the skill searches one source at a time.</p>
+      </details>
+      <details>
+        <summary>Does it only work for jobs in India?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p>No. The examples use ₹ and Indian cities because the first real run did, but your answers set the regions and currencies, and most sources are global.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="#top"><svg viewBox="0 0 24 20" aria-hidden="true"><path fill="currentColor" d="M2 0h18a2 2 0 0 1 2 2v7h-3V3H3v11h9v3H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Z"/><path fill="var(--accent)" d="M15 11h9v9h-9z"/></svg>Job Hunt Agent</a>
+      <nav aria-labelledby="f1"><h2 id="f1">Product</h2><ul>
+        <li><a href="#how">How it works</a></li><li><a href="#ranking">Ranking</a></li><li><a href="#deadlines">Deadlines</a></li><li><a href="#resume">Resume advice</a></li><li><a href="#sources">Sources</a></li><li><a href="#install">Install</a></li></ul></nav>
+      <nav aria-labelledby="f2"><h2 id="f2">Resources</h2><ul>
+        <li><a href="https://github.com/dsumeet14/job-hunt-agent">GitHub</a></li><li><a href="https://github.com/dsumeet14/job-hunt-agent/releases">Releases</a></li><li><a href="https://github.com/dsumeet14/job-hunt-agent/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/dsumeet14/job-hunt-agent/issues/new/choose">Report an issue</a></li><li><a href="https://github.com/dsumeet14/job-hunt-agent/blob/main/LICENSE">License</a></li></ul></nav>
+      <nav aria-labelledby="f3"><h2 id="f3">More from this maker</h2><ul>
+        <li><a href="https://dsumeet14.github.io/job-apply-agent/">Job Apply Agent<small>Turns this workbook into tailored applications</small></a></li>
+        <li><a href="https://dsumeet14.github.io/good-first-pr/">Good First PR<small>Open-source issues you can realistically get merged</small></a></li>
+        <li><a href="https://dsumeet14.github.io/ms-abroad-agent/">MS Abroad Agent<small>A ranked MS shortlist with deadlines and costs</small></a></li></ul></nav>
+    </div>
+    <div class="legal fine">
+      <p>Made by <a href="https://github.com/dsumeet14">Sumeet Dube</a>. MIT licensed.</p>
+      <p>Not affiliated with Anthropic, OpenAI or any job site. Example data is fictional.</p>
+    </div>
+  </div>
+</footer>
 <script>
-document.querySelectorAll("pre").forEach(function (pre) {
-  var b = document.createElement("button");
-  b.className = "copy"; b.type = "button"; b.textContent = "Copy";
-  b.addEventListener("click", function () {
-    navigator.clipboard.writeText(pre.innerText.replace(/Copy$/, "").trim()).then(function () {
-      b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500);
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+
+  // Tabs: click, arrow keys, Home and End
+  $$("[role=tablist]").forEach(function (list) {
+    var tabs = $$("[role=tab]", list);
+    function pick(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle("on", on);
+        t.setAttribute("aria-selected", on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).classList.toggle("on", on);
+      });
+      if (focus) { tab.focus(); }
+      tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+      if (list.classList.contains("tabs")) { bar(); }
+    }
+    list.addEventListener("click", function (e) {
+      var t = e.target.closest("[role=tab]");
+      if (t) { pick(t); }
+    });
+    list.addEventListener("keydown", function (e) {
+      var i = tabs.indexOf(document.activeElement), n = tabs.length;
+      var to = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+      if (i > -1 && to !== undefined) { e.preventDefault(); pick(tabs[to], true); }
     });
   });
-  pre.appendChild(b);
-});
+
+  // Workbook: select a cell, read it in the formula bar
+  var book = $("#book"), ref = $(".ref", book), val = $(".val", book);
+  function letter(cell) { return $(".let", cell.closest("table")).cells[cell.cellIndex]; }
+  function bar() {
+    var cell = $(".sheet.on .sel", book), row = cell.parentNode;
+    $$(".at", book).forEach(function (x) { x.classList.remove("at"); });
+    letter(cell).classList.add("at");
+    row.cells[0].classList.add("at");
+    ref.textContent = letter(cell).textContent + row.cells[0].textContent;
+    val.textContent = cell.dataset.f || cell.textContent;
+  }
+  function select(cell, focus) {
+    var old = $(".sel", cell.closest("table"));
+    old.classList.remove("sel"); old.tabIndex = -1;
+    cell.classList.add("sel"); cell.tabIndex = 0;
+    if (focus) { cell.focus({ preventScroll: true }); cell.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+    bar();
+  }
+  $$(".grid table", book).forEach(function (table) {
+    table.setAttribute("role", "grid");
+    $$("tbody td:not(.rn)", table).forEach(function (c) { c.tabIndex = c.classList.contains("sel") ? 0 : -1; });
+    table.addEventListener("click", function (e) {
+      var c = e.target.closest("tbody td:not(.rn)");
+      if (c) { select(c, true); }
+    });
+    table.addEventListener("keydown", function (e) {
+      var c = e.target.closest("td"), step = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key];
+      if (!c || !step) { return; }
+      e.preventDefault();
+      var row = c.parentNode, i = c.cellIndex, rows = table.tBodies[0].rows;
+      row = rows[row.sectionRowIndex + step[0]] || row;
+      do { i += step[1]; } while (step[1] && row.cells[i] && !row.cells[i].offsetWidth);
+      var next = row.cells[i];
+      if (next && next.tagName === "TD" && !next.classList.contains("rn")) { select(next, true); }
+    });
+  });
+  bar();
+
+  // Copy buttons
+  $$(".cmd").forEach(function (box) {
+    var b = document.createElement("button"), icon = function (n, t) {
+      b.innerHTML = '<svg aria-hidden="true"><use href="#i-' + n + '"/></svg>' + t;
+    };
+    b.type = "button"; b.className = "copy"; icon("copy", "Copy");
+    b.addEventListener("click", function () {
+      navigator.clipboard.writeText($("pre", box).textContent.trim()).then(function () {
+        icon("check", "Copied");
+        setTimeout(function () { icon("copy", "Copy"); }, 1600);
+      });
+    });
+    box.appendChild(b);
+  });
+
+  // Phone menu
+  var menu = $(".menu"), nav = $("#nav");
+  function toggle(open) {
+    menu.setAttribute("aria-expanded", open);
+    menu.textContent = open ? "Close" : "Menu";
+    nav.classList.toggle("open", open);
+  }
+  menu.addEventListener("click", function () { toggle(menu.getAttribute("aria-expanded") !== "true"); });
+  nav.addEventListener("click", function (e) { if (e.target.closest("a")) { toggle(false); } });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav.classList.contains("open")) { toggle(false); menu.focus(); }
+  });
+})();
 </script>
 </body>
 </html>

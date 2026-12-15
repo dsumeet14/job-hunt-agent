@@ -1,0 +1,40 @@
+# Job Hunt Agent
+
+> A free, open-source Claude skill that works as an AI job search agent: attach a CV and get 100+ checked, ranked jobs in one Excel workbook, with fit scores, closing dates and honest resume advice.
+
+A Claude skill is a folder of instructions and scripts that Claude loads when a request matches it. Job Hunt Agent is version 1.1.0, MIT licensed, made by Sumeet Dube.
+
+## Key facts
+
+- Input: a CV and a request such as "find me jobs that fit my resume". Claude asks at most 8 questions before searching.
+- Search: about six agents in parallel across LinkedIn, Indeed, Wellfound, YC, Hacker News "Who is hiring?", Naukri, remote boards such as Himalayas and We Work Remotely, company ATS boards (Greenhouse, Lever, Ashby, Workday, SmartRecruiters, Workable, Recruitee, Personio, Teamtailor, Rippling) and company career sites.
+- Verification: every matched job is opened on the company's own page: live, open to the candidate's location, within their experience.
+- Output: an Excel workbook with the tabs How to Read, Matched Jobs, Closing Soon, Login Required and Checked - Rejected.
+- Ranking: Priority Score = average of Fit % and Chances %, plus a recency bonus (today +10, yesterday +7, this week +4, this month 0, older -5). Fit % and Chances % are estimates.
+- Deadline Status labels: Passed, Due ≤7 days, Due ≤14 days, Due ≤30 days, Open, Rolling / no deadline. Dates are recorded only when the posting states one. Optional .ics calendar export with a reminder 3 days before.
+- Resume advice only rewords what the CV already shows; anything missing is asked as a question. It never invents skills, numbers, titles or employers.
+- It never applies, logs in, submits forms or messages anyone.
+- Works in Claude Code and claude.ai. Codex and other hosts that read SKILL.md can load it.
+- Cost: the skill is free; running it uses the user's Claude plan.
+
+## Install
+
+- Claude Code (v2.1.275 or later): `/plugin install job-hunt-agent --marketplace dsumeet14/job-hunt-agent`
+- Claude Code (terminal): `claude plugin marketplace add dsumeet14/job-hunt-agent`, then `claude plugin install job-hunt-agent@job-hunt-agent`
+- Any agent, via skills.sh: `npx skills add dsumeet14/job-hunt-agent`
+- claude.ai: download [job-hunt-agent.skill](https://github.com/dsumeet14/job-hunt-agent/releases/latest/download/job-hunt-agent.skill) and upload it in Settings → Capabilities → Skills
+
+## Links
+
+- [Website](https://dsumeet14.github.io/job-hunt-agent/): product overview, interactive workbook preview and FAQ
+- [README](https://github.com/dsumeet14/job-hunt-agent/blob/main/README.md): full reference, columns, labels and limitations
+- [SKILL.md](https://github.com/dsumeet14/job-hunt-agent/blob/main/job-hunt-agent/SKILL.md): the skill itself
+- [Example workbook](https://github.com/dsumeet14/job-hunt-agent/raw/main/examples/Example_Job_Search.xlsx): fictional data
+- [Changelog](https://github.com/dsumeet14/job-hunt-agent/blob/main/CHANGELOG.md)
+- [Releases](https://github.com/dsumeet14/job-hunt-agent/releases)
+
+## Related
+
+- [Job Apply Agent](https://dsumeet14.github.io/job-apply-agent/): turns the workbook into tailored applications
+- [Good First PR](https://dsumeet14.github.io/good-first-pr/): open-source issues you can realistically get merged
+- [MS Abroad Agent](https://dsumeet14.github.io/ms-abroad-agent/): a ranked MS shortlist with deadlines and costs
