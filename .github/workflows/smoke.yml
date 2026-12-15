@@ -1,0 +1,43 @@
+name: Smoke test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, python: "3.9" }
+          - { os: ubuntu-latest, python: "3.13" }
+          - { os: windows-latest, python: "3.12" }   # catches code-page (cp1252) bugs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements.txt
+      - name: Unit + smoke tests
+        run: python -m unittest discover -s tests -v
+      - name: Build the example workbook and calendar
+        run: >
+          python job-hunt-agent/scripts/build_workbook.py --dir examples
+          --out build/Example_Job_Search.xlsx --today 2026-12-09 --name "Example Candidate"
+          --ics build/deadlines.ics
+      - name: Package the .skill file
+        if: runner.os == 'Linux'
+        run: bash package.sh && mv job-hunt-agent.skill build/
+      - uses: actions/upload-artifact@v4
+        if: matrix.python == '3.13'
+        with:
+          name: example-output
+          path: build/

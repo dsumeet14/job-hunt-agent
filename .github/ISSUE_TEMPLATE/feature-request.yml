@@ -1,0 +1,16 @@
+name: Feature or new source
+description: Suggest a job source, a workbook column or an improvement to the workflow.
+title: "Idea: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: For a new source, include the URL pattern or public API and which regions or roles it covers.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it help a job search?
