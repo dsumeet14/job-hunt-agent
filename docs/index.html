@@ -112,7 +112,7 @@ footer{padding:46px 0 40px;color:var(--muted);font-size:14.5px}
     <div class="card"><div class="num">1</div><h3>Attach your CV</h3><p>Claude reads your experience and stack, then asks only what the CV can't answer: work mode, regions, pay floor, dealbreakers.</p></div>
     <div class="card"><div class="num">2</div><h3>Agents search in parallel</h3><p>About six agents cover ATS boards, remote boards, LinkedIn, Indeed, YC and career pages. Freed agents move to new sources.</p></div>
     <div class="card"><div class="num">3</div><h3>Every link verified</h3><p>Each job is opened on the company's own page: live, open to your location, and within your experience.</p></div>
-    <div class="card"><div class="num">4</div><h3>A ranked workbook</h3><p>Fit %, Chances %, Priority Score, salary, resume changes, and a Closing Soon tab, sent as results arrive.</p></div>
+    <div class="card"><div class="num">4</div><h3>A ranked workbook</h3><p>Fit %, Chances %, Priority Score, salary, honest resume tweaks, and a Closing Soon tab, sent as results arrive.</p></div>
   </div>
 </section>
 
@@ -152,6 +152,7 @@ mkdir -p ~/.agents/skills && cp -r /tmp/jha/job-hunt-agent ~/.agents/skills/</co
   <h2>FAQ</h2>
   <details><summary>Can Claude find jobs for me?</summary><p>Yes. With this skill installed in Claude Code or claude.ai, attach your CV and ask "find me jobs that fit my resume". Claude asks a few questions, runs the search with several agents, and sends the workbook as results come in.</p></details>
   <details><summary>Does it apply to jobs automatically?</summary><p>No. It never applies, logs in, submits forms or messages recruiters. You review the workbook and apply yourself.</p></details>
+  <details><summary>Will it tell me to add skills I don't have?</summary><p>No. Resume advice only rewords what your CV already shows ("Reword/emphasise: your CV item → the job's term"). Anything the job wants that your CV doesn't show is asked as a question ("Gap: JD wants Kafka. Have you really used it?"), and it never invents numbers, titles or employers.</p></details>
   <details><summary>Which job sites does it search?</summary><p>LinkedIn, Indeed, Wellfound, YC, Hacker News "Who is hiring", Naukri, remote boards such as Himalayas and We Work Remotely, and company ATS boards: Greenhouse, Lever, Ashby, Workday, SmartRecruiters, Recruitee, Rippling and more.</p></details>
   <details><summary>How do I find jobs that are closing soon?</summary><p>Open the Closing Soon tab, or filter Deadline Status to "Due ≤7 days". Add the deadlines to your calendar with the .ics export.</p></details>
   <details><summary>Is it free? Is my CV private?</summary><p>The skill is free and open source (MIT); running it uses your Claude plan's usage. Your CV and results stay in your own session and files. Nothing is published.</p></details>

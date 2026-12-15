@@ -22,7 +22,7 @@
     "fit_pct": 86,
     "chances_pct": 48,
     "resume_changes": "Few changes",
-    "resume_change_details": "Put graduation year near the top; add the payments side project.",
+    "resume_change_details": "Reword/emphasise: graduation year (already in Education) → move it to the top, JD asks for \"graduated 2024–2026\"\nReword/emphasise: \"UPI checkout side project\" → \"payments\"",
     "verified": "Opened posting 2026-12-09; Apply button live; end date shown on page"
   },
   {
@@ -74,7 +74,7 @@
     "fit_pct": 90,
     "chances_pct": 38,
     "resume_changes": "Few changes",
-    "resume_change_details": "Lead with the React performance bullet; mention the design-system work.",
+    "resume_change_details": "Reword/emphasise: \"cut dashboard render time\" bullet → \"performance profiling\"\nReword/emphasise: \"shared React component library\" → \"design-system components\"",
     "verified": "Opened posting 2026-12-09; Apply button live"
   },
   {
@@ -98,7 +98,7 @@
     "fit_pct": 82,
     "chances_pct": 35,
     "resume_changes": "Few changes",
-    "resume_change_details": "Add 'event-driven' and the queue work if genuinely done.",
+    "resume_change_details": "Reword/emphasise: \"order-sync worker on a job queue\" → \"event-driven services\"\nGap: JD wants Kafka or a similar message broker. Have you really used one? Add it only if so.",
     "verified": "Opened posting 2026-12-09; still live but 40 days old"
   },
   {
@@ -175,7 +175,7 @@
     "fit_pct": 70,
     "chances_pct": 50,
     "resume_changes": "Few changes",
-    "resume_change_details": "Add the SQL reporting project.",
+    "resume_change_details": "Reword/emphasise: \"SQL reporting dashboard\" project → \"SQL pipelines\"\nGap: JD wants Airflow. Have you really used it? Add it only if so.",
     "verified": "Opened posting 2026-12-09"
   },
   {

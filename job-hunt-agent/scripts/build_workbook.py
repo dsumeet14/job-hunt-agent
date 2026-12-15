@@ -260,8 +260,12 @@ def write_how_to_read(ws, name, today):
         (jd.OLDER_OPEN, "Posted 30+ days ago, but its stated closing date is still ahead."),
         (jd.REPOSTED, "The board marks it as reposted, or the same role was seen under an older ID."),
         (jd.DATE_UNKNOWN, "The posting date could not be found."),
-        ("Resume Changes", "As is / Few changes / Major changes, with the specific keywords or bullets to add. "
-                           "Only add skills you can defend in an interview."),
+        ("Resume Changes", "As is = your CV already fits. Few changes = reword or reorder what your CV already "
+                           "shows. Major changes = heavy rewording, or several gaps to answer first."),
+        ("What to Change in Resume", "One item per line. 'Reword/emphasise: <your CV item> → <JD term>' uses only "
+                                     "what your CV already shows. 'Gap: ...?' is a question: add that skill only if "
+                                     "you really have it, in your own words. Nothing here is a bullet to paste in, "
+                                     "and no numbers, titles or employers are ever suggested that your CV lacks."),
         ("Salary", "'Stated' = from the posting. 'Estimate' = market range from Glassdoor, AmbitionBox, "
                    "Levels.fyi etc., with source and confidence. Estimates are guides, not offers."),
         ("Link Verification", "How and when the posting was confirmed live. Postings can close any time; "

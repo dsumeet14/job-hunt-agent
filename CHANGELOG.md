@@ -33,6 +33,11 @@ contract: minor versions only add columns.
 ### Changed
 - Jobs whose stated closing date has passed move to **Checked - Rejected** with the reason
   "Closing date passed (YYYY-MM-DD)".
+- **Resume advice never invents.** *What to Change in Resume* now holds only
+  `Reword/emphasise: <item already on the CV> → <JD term>` lines and `Gap: <question>` lines
+  ("JD wants Kafka. Have you really used it? Add it only if so."). The brief forbids suggesting
+  skills, numbers, metrics, titles, employers or certifications the CV doesn't show; facts the
+  user confirms in chat count as CV facts. Column names are unchanged.
 - How to Read is now a two-column, filterable legend that explains every label.
 - SKILL.md description rewritten to trigger on everyday job-search requests; new sections on
   deadlines and on running in hosts without sub-agents or a browser.

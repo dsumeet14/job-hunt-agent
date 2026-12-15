@@ -23,7 +23,7 @@
     "fit_pct": 88,
     "chances_pct": 40,
     "resume_changes": "Few changes",
-    "resume_change_details": "Add 'AWS' and 'PostgreSQL' if genuinely used; lead with the real-time WebSocket sync bullet.",
+    "resume_change_details": "Reword/emphasise: \"real-time order sync over WebSockets\" bullet → \"real-time telemetry over WebSockets\"\nGap: JD lists AWS as nice to have. Have you really used it? Add it only if so.",
     "verified": "Opened posting 2026-12-09; Apply button live"
   },
   {

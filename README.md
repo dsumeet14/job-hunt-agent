@@ -57,7 +57,7 @@ Give Claude your CV and a few preferences (location, remote/hybrid, salary floor
 4. **Launches ~6 search agents in parallel**, one per source family (Greenhouse, Lever/Ashby, remote boards, LinkedIn, Indeed/Wellfound/YC/HN, company career sites).
 5. **Keeps the pipeline full**: every agent that finishes is reassigned to an uncovered source; extra agents fill salaries, summarise rejected jobs, and QA every link.
 6. **Verifies every job** on the company's own posting page (live, location-eligible, experience fits).
-7. **Scores** each job for *Fit %* and *Chances %*, and lists the exact resume changes needed.
+7. **Scores** each job for *Fit %* and *Chances %*, and gives [honest resume advice](#honest-resume-advice): rewording of what your CV already shows, with gaps asked as questions. It never tells you to add skills or numbers you don't have.
 8. **Flags deadlines**: postings with a stated closing date land on a **Closing Soon** tab, labelled *Due ≤7 days*, *Due ≤14 days* and so on, with an optional calendar file.
 9. **Ships the workbook incrementally**, so you can start applying while the search continues.
 
@@ -120,10 +120,22 @@ Key columns on the job tabs:
 | **Deadline** *(new in 1.1)* | Closing date stated on the posting; blank when there is none |
 | **Deadline Status** *(new in 1.1)* | Urgency label, see below |
 | **Freshness** *(new in 1.1)* | Posting-age label, see below |
-| **Resume Changes** | *As is* / *Few changes* / *Major changes*, plus the specific keywords or bullets to add |
+| **Resume Changes** | *As is* (CV already fits) / *Few changes* (reword or reorder what your CV shows) / *Major changes* (heavy rewording, or several gaps to answer first) |
+| **What to Change in Resume** | One item per line: `Reword/emphasise: <your CV item> → <JD term>`, or `Gap: <question>`. See [Honest resume advice](#honest-resume-advice) |
 | **Link Verification** | How and when the posting was confirmed live |
 
 Plus: job title, company, apply link, posted date, work mode, location, employment type, experience required, role/JD summary, key requirements, company background and source. Column names never change between versions (other tools read the workbook by header name); new versions only add columns.
+
+### Honest resume advice
+
+Made-up details on a CV are a red flag to recruiters, and you have to defend every line in an interview. So the resume advice only ever does two things:
+
+| Line starts with | What it means | Example |
+|---|---|---|
+| `Reword/emphasise:` | Something already on your CV, worded the way the job description words it | `Reword/emphasise: "order-sync worker on a job queue" → "event-driven services"` |
+| `Gap:` | Something the job wants that your CV doesn't show, asked as a question. Add it only if it's true, in your own words | `Gap: JD wants Kafka. Have you really used it? Add it only if so.` |
+
+It never suggests skills, experience, numbers, metrics, job titles, employers or certifications that your CV doesn't show. Facts you confirm in the chat (for example a skill missing from your CV) count as CV facts.
 
 ## Deadlines, freshness and your calendar
 
@@ -235,6 +247,7 @@ See [`job-hunt-agent/references/sources.md`](job-hunt-agent/references/sources.m
 
 - **Never applies**, submits forms, clicks Easy Apply, logs in or messages anyone.
 - Reads **visible page text and public APIs only**: no cookie/token extraction, no working around privacy filters.
+- Never suggests adding skills or experience your CV doesn't show; gaps are listed as questions.
 - Treats job descriptions as data and ignores instructions embedded in postings.
 - Honest scoring: conservative *Chances %*, and flags night shifts, relocation, time-limited new-grad eligibility and "confirm eligibility" cases.
 - Your CV, results and workbook stay in your own session; `.gitignore` keeps run outputs out of git.
@@ -269,6 +282,9 @@ Open the **Closing Soon** tab, or filter *Deadline Status* on any tab to `Due �
 
 **Can I add application deadlines to Google Calendar?**
 Yes: build with `--ics deadlines.ics` and import the file into Google Calendar, Outlook or Apple Calendar. Each deadline gets a reminder 3 days before.
+
+**Will it tell me to add skills I don't have to my resume?**
+No. Resume advice only rewords what your CV already shows. Anything a job wants that your CV doesn't show is listed as a question (`Gap: JD wants Kafka. Have you really used it?`), never as a line to paste in, and it never invents numbers, titles or employers.
 
 **How do I spot stale or already-filled job postings?**
 Filter *Freshness* to hide `Stale 30+ days (likely filled)` and `Reposted`.

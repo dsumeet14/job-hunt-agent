@@ -230,6 +230,37 @@ class RobustnessTests(unittest.TestCase):
             self.assertIn("No agent_*.json files", res.stderr)
 
 
+class ResumeAdviceTests(unittest.TestCase):
+    """Resume advice may only reword what the CV shows, or ask about a gap. Never 'add X'."""
+
+    def test_examples_use_only_reword_and_gap_lines(self):
+        seen = set()
+        for name in sorted(os.listdir(EXAMPLES)):
+            if not (name.startswith("agent_") and name.endswith(".json")):
+                continue
+            with open(os.path.join(EXAMPLES, name), encoding="utf-8") as fh:
+                records = json.load(fh)
+            for r in records:
+                self.assertIn(r.get("resume_changes", ""), ("", "As is", "Few changes", "Major changes"))
+                for line in filter(None, (r.get("resume_change_details") or "").split("\n")):
+                    kind = line.split(":", 1)[0]
+                    self.assertIn(kind, ("Reword/emphasise", "Gap"), f"{name}: {line!r}")
+                    seen.add(kind)
+                    if kind == "Reword/emphasise":
+                        self.assertIn("→", line, line)
+                    else:
+                        self.assertIn("?", line, f"a Gap must be a question: {line!r}")
+        self.assertEqual(seen, {"Reword/emphasise", "Gap"})
+
+    def test_brief_and_skill_forbid_invented_content(self):
+        for rel in ("job-hunt-agent/SKILL.md", "job-hunt-agent/references/brief_template.md"):
+            with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
+                body = fh.read()
+            self.assertIn("Reword/emphasise:", body, rel)
+            self.assertIn("Gap:", body, rel)
+            self.assertNotIn("keywords/bullets to add", body, rel)
+
+
 class PackagingTests(unittest.TestCase):
     def test_plugin_manifests_match_skill(self):
         with open(os.path.join(ROOT, "job-hunt-agent", "SKILL.md"), encoding="utf-8") as fh:
