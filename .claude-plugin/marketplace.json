@@ -1,0 +1,17 @@
+{
+  "name": "job-hunt-agent",
+  "owner": {
+    "name": "Sumeet Dube",
+    "url": "https://github.com/dsumeet14"
+  },
+  "description": "Career skills by dsumeet14: Job Hunt Agent, an AI job search agent that turns a CV into 100+ verified, ranked jobs in an Excel workbook.",
+  "plugins": [
+    {
+      "name": "job-hunt-agent",
+      "source": "./job-hunt-agent",
+      "description": "AI job search agent: CV → 100+ verified, ranked jobs from LinkedIn, Indeed, Greenhouse, Lever, Ashby, Workday and company career pages, with Fit %, Chances %, application deadlines and resume tips in an Excel workbook.",
+      "category": "productivity",
+      "tags": ["job-search", "job-hunting", "career", "resume", "remote-jobs", "excel", "multi-agent"]
+    }
+  ]
+}

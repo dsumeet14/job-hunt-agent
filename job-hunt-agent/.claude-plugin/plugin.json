@@ -1,0 +1,13 @@
+{
+  "name": "job-hunt-agent",
+  "version": "1.1.0",
+  "description": "AI job search agent: CV → 100+ verified, ranked jobs from LinkedIn, Indeed, Greenhouse, Lever, Ashby, Workday and company career pages, with Fit %, Chances %, application deadlines and resume tips in an Excel workbook.",
+  "author": {
+    "name": "Sumeet Dube",
+    "url": "https://github.com/dsumeet14"
+  },
+  "homepage": "https://github.com/dsumeet14/job-hunt-agent",
+  "repository": "https://github.com/dsumeet14/job-hunt-agent",
+  "license": "MIT",
+  "keywords": ["job-search", "job-hunting", "ai-job-search", "career", "resume", "cv", "remote-jobs", "linkedin", "greenhouse", "lever", "excel", "multi-agent", "claude-skill"]
+}
