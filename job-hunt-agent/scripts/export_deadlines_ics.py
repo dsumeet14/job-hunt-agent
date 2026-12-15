@@ -55,7 +55,7 @@ def build_ics(closing_soon, today, remind_days=3, now=None):
     for r in closing_soon:
         d = r["_deadline"]
         title, company = jobdata.text(r.get("title")), jobdata.text(r.get("company"))
-        link = jobdata.text(r.get("link"))
+        link = jobdata.web_url(r.get("link"))  # never write an unchecked value into a content line
         uid_src = (link or f"{company}|{title}") + "|" + d.isoformat()
         uid = hashlib.sha1(uid_src.encode("utf-8")).hexdigest()[:20] + "@job-hunt-agent"
         tab = jobdata.TAB_FOR_STATUS.get(r["status"], "")
@@ -77,7 +77,7 @@ def build_ics(closing_soon, today, remind_days=3, now=None):
             "CATEGORIES:Job applications",
             "TRANSP:TRANSPARENT",
         ]
-        if link.startswith(("http://", "https://")):
+        if link:
             event.append("URL:" + link)
         if remind_days and remind_days > 0:
             event += ["BEGIN:VALARM", "ACTION:DISPLAY",

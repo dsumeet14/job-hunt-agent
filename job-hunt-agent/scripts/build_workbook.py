@@ -15,7 +15,6 @@ header name. Add columns freely; never rename or remove one.
 import argparse
 import datetime as dt
 import os
-import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -102,7 +101,7 @@ def put(ws, row, col, value):
 
 
 def is_web_link(link):
-    return bool(re.match(r"https?://", link, re.I))
+    return bool(jd.web_url(link))
 
 
 def write_table(ws, cols, rows, row_height, freeze):

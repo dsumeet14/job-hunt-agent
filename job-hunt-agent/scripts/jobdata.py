@@ -47,6 +47,19 @@ def text(value):
     return str(value).strip()
 
 
+_WEB_URL = re.compile(r"https?://[^\s\x00-\x1f\x7f]+", re.I)
+
+
+def web_url(value):
+    """The value if it is a single http(s) URL with no whitespace or control characters, else ''.
+
+    Links come from scraped pages, so anything that could break out of a hyperlink or
+    an .ics content line (CR/LF, spaces, javascript:, file:) is refused.
+    """
+    s = text(value)
+    return s if _WEB_URL.fullmatch(s) else ""
+
+
 def truthy(value):
     return value is True or text(value).lower() in ("true", "yes", "y", "1")
 

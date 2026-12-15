@@ -203,6 +203,26 @@ class RobustnessTests(unittest.TestCase):
             self.assertEqual(rows[0]["Deadline"], "not a date")
             wb.close()
 
+    def test_links_cannot_inject_calendar_lines(self):
+        self.assertEqual(jd.web_url("https://example.com/jobs/1"), "https://example.com/jobs/1")
+        for bad in ("https://example.com/x\r\nBEGIN:VEVENT", "https://a.example/ b", "javascript:alert(1)",
+                    "file:///etc/passwd", "https://a.example/\x00"):
+            self.assertEqual(jd.web_url(bad), "", repr(bad))
+        with tempfile.TemporaryDirectory() as d:
+            job = {"status": "accepted", "title": "Dev\r\nX-INJECTED:1", "company": "Co", "posted_date": TODAY,
+                   "deadline": "2026-12-12", "link": "https://example.com/j\r\nBEGIN:VEVENT\r\nSUMMARY:spoof"}
+            with open(os.path.join(d, "agent_x.json"), "w", encoding="utf-8") as fh:
+                json.dump([job], fh)
+            out = os.path.join(d, "d.ics")
+            res = run("export_deadlines_ics.py", "--dir", d, "--out", out, "--today", TODAY)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            with open(out, encoding="utf-8", newline="") as fh:
+                ics = fh.read()
+            self.assertEqual(ics.count("BEGIN:VEVENT"), 1)
+            self.assertNotIn("\r\nSUMMARY:spoof", ics)
+            self.assertNotIn("\r\nX-INJECTED", ics)
+            self.assertNotIn("URL:", ics)
+
     def test_empty_dir_is_a_clear_error(self):
         with tempfile.TemporaryDirectory() as d:
             res = run("build_workbook.py", "--dir", d, "--out", os.path.join(d, "x.xlsx"))
