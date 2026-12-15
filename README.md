@@ -269,7 +269,7 @@ An open-source Claude skill (an "AI job search agent") that reads your CV, searc
 Yes. Install this skill in Claude Code or claude.ai, attach your CV and ask "find me jobs that fit my resume". Claude asks a few questions, then runs the search and sends the workbook as results come in.
 
 **Does it apply to jobs automatically?**
-No. It never applies, logs in, submits forms or messages recruiters. You review the workbook and apply yourself. (An application helper, job-apply-agent, is [coming soon](#more-career-skills).)
+No. It never applies, logs in, submits forms or messages recruiters. You review the workbook and apply yourself. (For help applying, see [job-apply-agent](https://github.com/dsumeet14/job-apply-agent), which asks for your yes before each submission.)
 
 **Which job sites does it search?**
 LinkedIn, Indeed, Wellfound, YC, Hacker News "Who is hiring", Naukri, remote boards such as Himalayas and We Work Remotely, and company ATS boards (Greenhouse, Lever, Ashby, Workday, SmartRecruiters and more). See [Sources covered](#sources-covered).
@@ -308,9 +308,9 @@ They are judgment-based estimates written by the agents from the job description
 
 A small family of career skills by the same author, sharing one deadline vocabulary and reading each other's files:
 
-- **job-apply-agent**: turns this skill's `Job_Search.xlsx` into tailored applications (coming soon)
-- **oss-issue-scout**: finds open-source issues worth contributing to, for your stack (coming soon)
-- **ms-admissions-agent**: researches MS programmes, deadlines and requirements (coming soon)
+- [**job-apply-agent**](https://github.com/dsumeet14/job-apply-agent): turns this skill's `Job_Search.xlsx` into tailored applications, with nothing made up
+- [**good-first-pr**](https://github.com/dsumeet14/good-first-pr): finds open-source issues you can realistically get merged, for your stack
+- [**ms-abroad-agent**](https://github.com/dsumeet14/ms-abroad-agent): turns your CV, scores and budget into a ranked MS shortlist with deadlines and costs
 
 ## Contributing
 
