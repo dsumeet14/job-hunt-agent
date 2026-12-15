@@ -49,7 +49,8 @@ contract: minor versions only add columns.
 - Text scraped from job postings that starts with `=` is stored as text, never as an Excel
   formula; control characters are stripped and over-long cells truncated instead of
   crashing openpyxl.
-- Only `http(s)` links become clickable hyperlinks.
+- Only a single well-formed `http(s)` URL becomes a hyperlink or a calendar `URL:` line; links
+  with whitespace or control characters (which could inject extra `.ics` lines) are dropped.
 - Malformed files (bad JSON, `{"jobs": [...]}` wrappers, non-object records, numbers where
   text was expected) are handled with a warning instead of a crash; an empty folder is a
   clear error instead of an empty workbook.
