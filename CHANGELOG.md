@@ -5,7 +5,7 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Workbook column names are a public
 contract: minor versions only add columns.
 
-## [1.1.0] - Unreleased
+## [1.1.0] - 2026-12-15
 
 ### Added
 - **Application deadlines.** Agents record a closing date when the posting states one
