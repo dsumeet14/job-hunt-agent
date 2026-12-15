@@ -20,6 +20,8 @@
 - VERIFY every accepted link: open the actual posting (company ATS/career page preferred over aggregator) and confirm it is live. Cleanest direct URL, no tracking query strings. If viewing/applying needs a login (LinkedIn Easy Apply, Wellfound, Naukri, YC, Himalayas-only) → status "login_required".
 - Read pages with the browser (Claude in Chrome) and WebSearch only — do NOT use WebFetch (it triggers a permission prompt per site). Browser: call tabs_context, then CREATE YOUR OWN TAB (other agents share the browser) and close it when done. Never type passwords, never apply, never submit forms, never click Easy Apply. Read visible text and public APIs only — never extract cookies/tokens, and never try to evade a privacy/cookie output filter.
 - Fill salary (stated, or a quick market estimate marked "(est.)") and role_summary for EVERY record, including rejections.
+- DEADLINES: if the posting states a closing date (Workday "Posting End Date", "apply by", "applications close", government adverts, new-grad/intern windows), put it in `deadline` as YYYY-MM-DD and say where you saw it in `deadline_source`. No stated date → leave both empty. Never guess, and never use a job board's own listing-expiry field (e.g. Himalayas `expiryDate`). A stated date that has already passed → still record it (the builder moves the job to Rejected).
+- REPOSTS: set `reposted: true` if the board marks the job as reposted (LinkedIn "Reposted …") or you saw the same role under an older ID.
 
 ## Output
 Write a JSON array to {{jobs_dir}}/agent_<your_name>.json — one object per job checked (accepted, login_required AND rejected):
@@ -36,6 +38,9 @@ Write a JSON array to {{jobs_dir}}/agent_<your_name>.json — one object per job
  "international": true,
  "employment_type": "Full-time | Contract",
  "posted": "2026-12-09 (today)", "posted_date": "YYYY-MM-DD",
+ "deadline": "YYYY-MM-DD or empty (only when the posting states a closing date)",
+ "deadline_source": "where the date was stated, e.g. Workday 'Posting End Date'",
+ "reposted": false,
  "salary": "stated or '₹X–Y LPA (est.)'",
  "experience_required": "",
  "role_summary": "2–4 sentences",

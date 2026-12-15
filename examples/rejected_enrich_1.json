@@ -1,0 +1,10 @@
+[
+  {
+    "company": "Adventure Works",
+    "title": "Software Engineer II",
+    "role_summary": "Java/Spring Boot services for the order and inventory platform; Kafka event streams; on-call rotation.",
+    "salary": "₹22–30 LPA",
+    "salary_type": "Estimated",
+    "salary_source": "Fictional example: Levels.fyi range for SDE II in Hyderabad"
+  }
+]
