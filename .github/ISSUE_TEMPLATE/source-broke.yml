@@ -1,0 +1,42 @@
+name: Job source broke
+description: A job board, ATS API or career site in sources.md stopped working or changed.
+title: "Source broke: "
+labels: ["source-broke"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Job boards change often, and these reports keep `sources.md` fresh.
+        **Please don't paste your CV, your workbook or any personal data.**
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Which board, ATS or site?
+      placeholder: e.g. Lever API, Himalayas, a Workday tenant, LinkedIn search
+    validations:
+      required: true
+  - type: input
+    id: endpoint
+    attributes:
+      label: Endpoint or URL pattern
+      description: The URL pattern from sources.md (or the one you tried). Use a public company slug, not anything tied to you.
+      placeholder: api.lever.co/v0/postings/<company>?mode=json
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Status code, error text, empty results, changed JSON fields, page that never loads in the browser…
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: Date you saw it
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Workaround or new endpoint (if you found one)

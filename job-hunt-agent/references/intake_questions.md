@@ -51,6 +51,7 @@ The search is only as good as the brief. **Never ask anything the CV already ans
 | 19 | Columns wanted beyond the standard set (salary, role summary, resume changes are standard) | Standard set |
 | 20 | May agents use your signed-in browser (LinkedIn, job sites)? They never apply, log in or submit anything. | Yes, read-only |
 | 21 | Run sources in parallel with multiple agents? | Yes |
+| 22 | Calendar file (.ics) of application deadlines? | Offered when the Closing Soon tab has rows |
 
 ---
 
@@ -58,7 +59,8 @@ The search is only as good as the brief. **Never ask anything the CV already ans
 These came up as explicit asks in real runs — build them in by default:
 - Every job is **qualified** for the candidate (experience + core stack), with **verified, clean links** (company career page preferred).
 - Search **LinkedIn, Indeed and similar boards _and_ individual company career pages** (ATS boards, big-tech sites).
-- For each job: company name + short company background, remote/hybrid, location, role and JD summary, salary (stated or estimated, with source), Fit %, Chances %, and **how much the resume needs to change** (As is / Few / Major) with the specific changes.
+- For each job: company name + short company background, remote/hybrid, location, role and JD summary, salary (stated or estimated, with source), Fit %, Chances %, and **how much the resume needs to change** (As is / Few / Major): rewording of what the CV already shows, with gaps asked as questions. Never suggest skills, numbers, titles or employers the CV doesn't show ("no details made up: that's a red flag").
 - Separate tab for **login-required** jobs, and a tab of **checked-but-rejected** jobs with the reason, salary and role summary.
 - Prefer the freshest postings, but only when they're also a good fit with good chances.
+- **Flag application deadlines**: record closing dates the postings state, so urgent jobs show on the Closing Soon tab, and label stale or reposted postings.
 - Send the workbook **incrementally** so the user can start applying early.

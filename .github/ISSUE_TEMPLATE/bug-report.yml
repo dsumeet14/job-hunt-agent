@@ -1,0 +1,32 @@
+name: Bug in the workbook builder or skill
+description: build_workbook.py, export_deadlines_ics.py or the skill's workflow did something wrong.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Please don't attach your real CV or workbook.** If a record triggers the bug, paste a
+        trimmed copy with names, links and other personal details replaced by fictional ones.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Command and (fictional) input
+      description: The command you ran and a minimal agent_*.json record that reproduces it.
+      render: shell
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: e.g. Claude Code 2.1.x on Windows 11, Python 3.12, openpyxl 3.1.5
+  - type: dropdown
+    id: host
+    attributes:
+      label: Where were you running the skill?
+      options: [Claude Code plugin, Claude Code skill folder, claude.ai, Codex, Other / builder only]
