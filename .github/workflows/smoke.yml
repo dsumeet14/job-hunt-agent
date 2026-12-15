@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-latest, python: "3.9" }
+          - { os: ubuntu-24.04, python: "3.9" }    # no 3.9 build for newer images
           - { os: ubuntu-latest, python: "3.13" }
           - { os: windows-latest, python: "3.12" }   # catches code-page (cp1252) bugs
     steps:
